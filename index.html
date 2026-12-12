@@ -3,72 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BARAKA SHOP - General Shop POS</title>
+<title>BARAKA SHOP - POS</title>
 <style>
-  :root{ --purple:#6D28D9; --dark:#4C1D95; --blue:#2563EB; --green:#16A34A; --orange:#F59E0B; --red:#EF4444; }
   *{ box-sizing:border-box; }
-  body{ font-family:Arial,sans-serif; margin:0; background:var(--purple); color:#2E1065; }
-  .top{ background:var(--dark); color:white; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:50; }
+  body{ font-family:Arial,sans-serif; margin:0; background:#6D28D9; color:#2E1065; }
+  .top{ background:#4C1D95; color:white; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:50; }
   .top h1{ margin:0; font-size:22px; } .top h1 span{ color:#A7F3D0; }
-  .top button{ border:0; padding:9px 12px; border-radius:20px; font-weight:bold; cursor:pointer; background:white; color:var(--purple); }
+  .top button{ border:0; padding:9px 12px; border-radius:20px; font-weight:bold; cursor:pointer; background:white; color:#6D28D9; }
   .wrap{ max-width:1150px; margin:15px auto; padding:0 12px; }
 
-  /* NAV - IKO JUU KILA WAKATI */
-  #mainNav{ display:flex; gap:8px; flex-wrap:wrap; background:white; padding:10px; border-radius:14px; margin-bottom:12px; position:sticky; top:62px; z-index:40; box-shadow:0 4px 12px rgba(0,0,0,.2); border:2px solid var(--purple); }
-  #mainNav button{ border:0; padding:10px 14px; border-radius:20px; background:#EDE9FE; color:var(--purple); font-weight:bold; cursor:pointer; }
-  #mainNav button.active{ background:var(--purple); color:white; }
-  #mainNav button.homeBtn{ background:var(--green); color:white; }
-  #mainNav button.adminBtn{ background:var(--blue); color:white; }
+  /* NAV - KUBWA, INABONYEZEKA */
+  #mainNav{ display:flex; gap:8px; flex-wrap:wrap; background:white; padding:12px; border-radius:14px; margin-bottom:12px; position:sticky; top:62px; z-index:40; box-shadow:0 4px 12px rgba(0,0,0,.3); border:3px solid #6D28D9; }
+  #mainNav button{ border:0; padding:12px 16px; border-radius:20px; background:#EDE9FE; color:#6D28D9; font-weight:bold; cursor:pointer; font-size:14px; }
+  #mainNav button:active{ transform:scale(0.95); }
+  #mainNav button.active{ background:#6D28D9; color:white; }
+  #mainNav button.homeBtn{ background:#16A34A; color:white; }
+  #mainNav button.adminBtn{ background:#2563EB; color:white; }
   #mainNav button.backBtn{ background:#64748B; color:white; }
 
+  /* HOMEPAGE - BUTTONS KUBWA ZA KUINGIA */
+  .quickGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:12px; }
+  .quickBtn{ background:white; border:3px solid #6D28D9; border-radius:14px; padding:18px; text-align:center; cursor:pointer; }
+  .quickBtn:active{ transform:scale(0.97); background:#EDE9FE; }
+  .quickBtn b{ font-size:16px; color:#4C1D95; display:block; margin-bottom:4px; }
+  .quickBtn span{ font-size:12px; color:#64748B; }
+
   .cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
-  .card{ background:white; padding:14px; border-radius:14px; border-top:4px solid var(--purple); }
-  .card h3{ margin:0; color:#64748B; font-size:12px; } .card b{ font-size:20px; color:var(--dark); }
+  .card{ background:white; padding:14px; border-radius:14px; border-top:4px solid #6D28D9; cursor:pointer; }
+  .card h3{ margin:0; color:#64748B; font-size:12px; } .card b{ font-size:20px; color:#4C1D95; }
   .grid{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; align-items:start; }
   section{ background:white; padding:18px; border-radius:14px; margin-bottom:12px; }
-  section h2{ color:var(--purple); margin-top:0; }
+  section h2{ color:#6D28D9; margin-top:0; }
   input, select{ width:100%; padding:11px; margin:6px 0; border:2px solid #DDD6FE; border-radius:8px; }
   .passWrap{ position:relative; } .passWrap input{ padding-right:45px; }
-  .eye{ position:absolute; right:8px; top:50%; transform:translateY(-50%); width:38px !important; height:38px !important; padding:0 !important; background:transparent !important; color:var(--purple) !important; border:0; cursor:pointer; font-size:18px; }
-  button.btn{ background:var(--purple); color:white; border:0; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer; width:100%; }
-  button.green{ background:var(--green); } button.blue{ background:var(--blue); } button.orange{ background:var(--orange); }
-  button.red{ background:var(--red); padding:6px 10px; width:auto; font-size:12px; border:0; border-radius:6px; color:white; cursor:pointer; }
+  .eye{ position:absolute; right:8px; top:50%; transform:translateY(-50%); width:38px !important; height:38px !important; padding:0 !important; background:transparent !important; color:#6D28D9 !important; border:0; cursor:pointer; font-size:18px; }
+  button.btn{ background:#6D28D9; color:white; border:0; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer; width:100%; }
+  button.green{ background:#16A34A; } button.blue{ background:#2563EB; } button.orange{ background:#F59E0B; }
+  button.red{ background:#EF4444; padding:6px 10px; width:auto; font-size:12px; border:0; border-radius:6px; color:white; cursor:pointer; }
   button.backSmall{ background:#64748B; color:white; border:0; padding:10px 16px; border-radius:20px; font-weight:bold; cursor:pointer; margin-bottom:12px; }
   table{ width:100%; border-collapse:collapse; font-size:13px; }
-  th{ background:#EDE9FE; color:var(--purple); padding:9px; text-align:left; }
+  th{ background:#EDE9FE; color:#6D28D9; padding:9px; text-align:left; }
   td{ padding:9px; border-bottom:1px solid #EDE9FE; vertical-align:top; }
   .badge{ padding:3px 9px; border-radius:20px; font-size:11px; font-weight:bold; display:inline-block; }
-  .low{ background:#FEE2E2; color:#991B1B; } .ok{ background:#DCFCE7; color:#166534; } .cat{ background:#DBEAFE; color:var(--blue); }
+  .low{ background:#FEE2E2; color:#991B1B; } .ok{ background:#DCFCE7; color:#166534; } .cat{ background:#DBEAFE; color:#2563EB; }
   .flex{ display:flex; gap:8px; } .flex > *{ flex:1; } .hidden{ display:none; }
-  .alertBox{ background:#FEE2E2; border:2px solid var(--red); padding:12px; border-radius:10px; margin-bottom:12px; color:#991B1B; }
-  .rec{ background:#F0FDF4; border:1px solid var(--green); padding:10px; border-radius:10px; margin:6px 0; }
-  .totalBox{ background:#F5F3FF; border:2px solid var(--purple); padding:14px; border-radius:10px; margin:10px 0; text-align:center; }
-  .totalBox b{ font-size:24px; color:var(--purple); }
-  #toast{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--green); color:white; padding:14px 24px; border-radius:30px; font-weight:bold; display:none; z-index:999; box-shadow:0 4px 12px rgba(0,0,0,.3); }
-  #login{ position:fixed; inset:0; background:var(--dark); display:flex; align-items:center; justify-content:center; z-index:100; padding:15px; }
+  .alertBox{ background:#FEE2E2; border:2px solid #EF4444; padding:12px; border-radius:10px; margin-bottom:12px; color:#991B1B; }
+  .rec{ background:#F0FDF4; border:1px solid #16A34A; padding:10px; border-radius:10px; margin:6px 0; }
+  .totalBox{ background:#F5F3FF; border:2px solid #6D28D9; padding:14px; border-radius:10px; margin:10px 0; text-align:center; }
+  .totalBox b{ font-size:24px; color:#6D28D9; }
+  #toast{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#16A34A; color:white; padding:14px 24px; border-radius:30px; font-weight:bold; display:none; z-index:999; }
+  #login{ position:fixed; inset:0; background:#4C1D95; display:flex; align-items:center; justify-content:center; z-index:100; padding:15px; }
   .loginBox{ background:white; width:100%; max-width:430px; padding:28px; border-radius:16px; text-align:center; }
-  .loginBox h1{ color:var(--purple); }
-  .loginBox .loginBtn{ background:var(--purple); color:white; border:0; padding:13px; border-radius:10px; font-weight:bold; width:100%; cursor:pointer; }
+  .loginBox h1{ color:#6D28D9; }
+  .loginBox .loginBtn{ background:#6D28D9; color:white; border:0; padding:13px; border-radius:10px; font-weight:bold; width:100%; cursor:pointer; }
   .modal{ position:fixed; inset:0; background:rgba(76,29,149,.7); display:none; align-items:center; justify-content:center; z-index:200; padding:15px; }
   .modalBox{ background:white; width:100%; max-width:430px; padding:20px; border-radius:14px; max-height:90vh; overflow:auto; }
-  .receipt{ border:2px dashed var(--purple); padding:15px; border-radius:10px; background:white; font-family:monospace; font-size:14px; }
-  @media(max-width:700px){ .cards{ grid-template-columns:1fr 1fr; } .grid{ grid-template-columns:1fr; } #mainNav{ top:78px; } }
+  .receipt{ border:2px dashed #6D28D9; padding:15px; border-radius:10px; background:white; font-family:monospace; font-size:14px; }
+  @media(max-width:700px){ .cards{ grid-template-columns:1fr 1fr; } .grid{ grid-template-columns:1fr; } .quickGrid{ grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
-
 <div id="toast">✅ SAVED!</div>
 
 <!-- LOGIN -->
 <div id="login">
   <div class="loginBox">
     <h1>💜 BARAKA SHOP</h1>
-    <div style="text-align:right"><button onclick="toggleLang()" id="loginLangBtn" style="width:auto;background:#EDE9FE;color:#6D28D9;border:0;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer">🌐 SW - Kiswahili</button></div>
     <p id="loginHint">SHOP ADMIN LOGIN - Password Only</p>
     <select id="loginRole" onchange="updateLoginHint()"><option value="admin">SHOP ADMIN</option><option value="operator">OPERATOR</option></select>
     <div id="userField" style="display:none"><input id="loginUser" placeholder="Operator Contact e.g. 0712345678"></div>
     <div class="passWrap"><input id="loginPass" type="password" placeholder="Password - 1234"><button class="eye" onclick="toggleEye('loginPass', this)">👁️</button></div>
-    <button class="loginBtn" onclick="doLogin()">LOGIN</button>
+    <button class="loginBtn" onclick="doLogin()">LOGIN - Bonyeza Hapa Kuingia</button>
     <button onclick="hardReset()" style="background:#F59E0B;color:white;border:0;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer">🔄 RESET - Password Imekataa? Bonyeza Hapa</button>
     <div id="forgotArea"><p><a href="#" onclick="forgotPass(event)">Forgot Password? Reset with Phone Number</a></p></div>
     <div id="operatorHelp" style="display:none"><p style="font-size:13px;color:#64748B">Forgot Password? Contact Shop Admin.</p></div>
@@ -77,11 +82,9 @@
   </div>
 </div>
 
-<!-- HEADER -->
 <div class="top">
   <h1>💜 BARAKA <span>SHOP</span></h1>
   <div>
-    <button onclick="toggleLang()" id="topLangBtn">🌐 SW</button>
     <span id="who" style="background:#fff;color:#6D28D9;padding:6px 12px;border-radius:20px;font-weight:bold"></span>
     <span id="today"></span>
     <button onclick="doLogout()">Logout</button>
@@ -89,110 +92,90 @@
 </div>
 
 <div class="wrap">
-  <!-- NAVIGATION - INAONEKANA KILA WAKATI -->
+  <!-- NAV - INABONYEZEKA -->
   <div id="mainNav">
     <button class="backBtn" onclick="goBack()">← Back</button>
-    <button class="homeBtn" onclick="show('dash', this)">🏠 Home</button>
-    <button class="active" onclick="show('dash',this)" data-page="dash">📊 Dashboard</button>
-    <button onclick="show('sales',this)" data-page="sales">🛒 Sales / POS</button>
-    <button onclick="show('stock',this)" data-page="stock">📦 Stock - Products List</button>
-    <button onclick="show('exp',this)" data-page="exp">💸 Expenses</button>
-    <button onclick="show('debt',this)" data-page="debt">📒 Debts</button>
-    <button onclick="show('reports',this)" data-page="reports">📈 Reports</button>
-    <button class="adminBtn" onclick="show('admin',this)" id="adminTab" data-page="admin">⚙️ Admin Panel</button>
-    <button onclick="switchToOperator()" style="background:#F59E0B;color:white">👤 Switch to Operator</button>
+    <button class="homeBtn" onclick="showPage('dash', this)">🏠 Home - Rudi Hapa</button>
+    <button class="active" onclick="showPage('dash',this)" data-page="dash">📊 Dashboard</button>
+    <button onclick="showPage('sales',this)" data-page="sales">🛒 Sales - Uza Hapa</button>
+    <button onclick="showPage('stock',this)" data-page="stock">📦 Stock - Bidhaa Zote</button>
+    <button onclick="showPage('exp',this)" data-page="exp">💸 Expenses - Matumizi</button>
+    <button onclick="showPage('debt',this)" data-page="debt">📒 Debts - Madeni</button>
+    <button onclick="showPage('reports',this)" data-page="reports">📈 Reports - Faida</button>
+    <button class="adminBtn" onclick="showPage('admin',this)" id="adminTab" data-page="admin">⚙️ Admin - Badilisha Bei</button>
   </div>
 
   <div id="lowAlert"></div>
 
-  <!-- ============ DASHBOARD - PRODUCTS LIST HAPA PIA ============ -->
+  <!-- ============ HOMEPAGE / DASHBOARD - KILA KITU KINABONYEZEKA ============ -->
   <div class="page" id="dash">
+    <!-- CARDS - UKIBONYEZA INAKUPELEKA KWENYE UKURASA WAKE -->
     <div class="cards">
-      <div class="card"><h3>TOTAL SELLING PRICE OF SHOP</h3><b id="dStockVal">Ksh 0</b><p>Cost: <span id="dStockCost">Ksh 0</span></p></div>
-      <div class="card"><h3>TOTAL SALES VALUE</h3><b id="dSales">Ksh 0</b><p>Items: <span id="dItems">0</span></p></div>
-      <div class="card"><h3>TODAY NET PROFIT</h3><b id="dTodayProfit" style="color:#16A34A">Ksh 0</b><p>Today Sales: <span id="dTodaySales">Ksh 0</span></p></div>
-      <div class="card"><h3>LOW STOCK</h3><b id="dLow" style="color:#DC2626">0</b><p>Products: <span id="dProd">0</span></p></div>
+      <div class="card" onclick="showPage('stock')"><h3>TOTAL SELLING PRICE OF SHOP</h3><b id="dStockVal">Ksh 0</b><p>Cost: <span id="dStockCost">Ksh 0</span><br><span style="color:#6D28D9;font-weight:bold">👆 Bonyeza kuona Bidhaa</span></p></div>
+      <div class="card" onclick="showPage('sales')"><h3>TOTAL SALES VALUE</h3><b id="dSales">Ksh 0</b><p>Items: <span id="dItems">0</span><br><span style="color:#6D28D9;font-weight:bold">👆 Bonyeza kuuza</span></p></div>
+      <div class="card" onclick="showPage('reports')"><h3>TODAY NET PROFIT</h3><b id="dTodayProfit" style="color:#16A34A">Ksh 0</b><p>Today Sales: <span id="dTodaySales">Ksh 0</span><br><span style="color:#6D28D9;font-weight:bold">👆 Bonyeza kuona Faida</span></p></div>
+      <div class="card" onclick="showPage('stock')"><h3>LOW STOCK</h3><b id="dLow" style="color:#DC2626">0</b><p>Products: <span id="dProd">0</span><br><span style="color:#6D28D9;font-weight:bold">👆 Bonyeza kuona Stock</span></p></div>
+    </div>
+
+    <!-- QUICK BUTTONS - KUBWA, ZINAONYESHA KILA KITU -->
+    <div class="quickGrid">
+      <div class="quickBtn" onclick="showPage('sales')"><b>🛒 UZA SASA</b><span>Chagua bidhaa, weka qty, rekodi mauzo. Hapa ndipo unauza.</span></div>
+      <div class="quickBtn" onclick="showPage('stock')"><b>📦 ONA BIDHAA ZOTE - 25</b><span>Groceries, Foodstuffs, Utensils, Snacks, Others. Bonyeza kuona list.</span></div>
+      <div class="quickBtn" onclick="showPage('reports')"><b>📈 ONA FAIDA</b><span>Faida ya Leo, Wiki, Mwezi. Gross na Net.</span></div>
+      <div class="quickBtn" onclick="showPage('exp')"><b>💸 WEKA MATUMIZI</b><span>Rent, Transport, n.k. Bonyeza kuweka matumizi.</span></div>
+      <div class="quickBtn" onclick="showPage('debt')"><b>📒 WEKA DENI</b><span>Mteja anakudai au unamdai supplier. Bonyeza kuweka deni.</span></div>
+      <div class="quickBtn" onclick="showPage('admin')"><b>⚙️ ADMIN - BADILISHA BEI</b><span>Ongeza Operator, Badilisha Bei, Backup. Admin tu.</span></div>
     </div>
 
     <div class="grid">
       <section>
-        <h2>Daily / Weekly / Monthly</h2>
+        <h2>Daily / Weekly / Monthly - Bonyeza Report kuona zaidi</h2>
         <p>Today Gross: <b id="rTodayGross">Ksh 0</b> | Net: <b id="rTodayNet" style="color:#16A34A">Ksh 0</b></p>
         <p>Week Gross: <b id="rWeekGross">Ksh 0</b> | Net: <b id="rWeekNet" style="color:#16A34A">Ksh 0</b></p>
         <p>Month Gross: <b id="rMonthGross">Ksh 0</b> | Net: <b id="rMonthNet" style="color:#16A34A">Ksh 0</b></p>
+        <button class="btn blue" onclick="showPage('reports')">📈 Fungua Reports →</button>
         <hr>
         <h3>💾 Backup</h3>
-        <div class="flex">
-          <button class="btn green" onclick="exportBackup()">⬇ Export Backup</button>
-          <button class="btn blue" onclick="backupEmail()">📧 Send via Email</button>
-        </div>
+        <div class="flex"><button class="btn green" onclick="exportBackup()">⬇ Export Backup</button><button class="btn blue" onclick="backupEmail()">📧 Send via Email</button></div>
         <button class="btn orange" style="margin-top:8px" onclick="backupDrive()">☁️ Backup to Google Drive</button>
         <button class="btn blue" onclick="document.getElementById('importFile').click()" style="margin-top:8px">⬆ Import Backup</button>
         <input type="file" id="importFile" class="hidden" accept=".json" onchange="importBackup(event)">
       </section>
-      <section>
-        <h2>🔥 Recommendations</h2>
-        <h3>Fast Moving</h3><div id="fastList"></div>
-        <h3>High Profit</h3><div id="profitList"></div>
-      </section>
+      <section><h2>🔥 Recommendations</h2><h3>Fast Moving</h3><div id="fastList"></div><h3>High Profit</h3><div id="profitList"></div></section>
     </div>
 
-    <!-- ===== PRODUCTS LIST KWENYE DASHBOARD - ADMIN NA OPERATOR WANAONA ===== -->
+    <!-- PRODUCTS LIST - HAPA HAPA KWENYE HOMEPAGE -->
     <section>
-      <h2>📦 Products List - All Products in Shop (25 Products)</h2>
-      <p style="font-size:13px;color:#64748B">Admin na Operator wote wanaona hapa. Admin anaweza kubadilisha bei. Operator anaona tu.</p>
+      <h2>📦 Products List - Bonyeza Bidhaa Kuona Bei (25 Products - <span id="prodCountDash">0</span>)</h2>
+      <p style="font-size:13px;color:#64748B">Hapa unaona bidhaa zote bila kwenda popote. Admin anaweza kubadilisha bei hapa. Operator anaona tu.</p>
+      <button class="btn green" onclick="restoreProducts()" style="margin-bottom:12px">🔄 RESTORE 25 PRODUCTS - Kama List Iko Tupu, Bonyeza Hapa</button>
       <div class="flex">
-        <select id="filterCatDash" onchange="render()">
-          <option value="All">All Categories</option>
-          <option value="Groceries">Groceries</option>
-          <option value="Foodstuffs">Foodstuffs</option>
-          <option value="Utensils">Utensils</option>
-          <option value="Snacks">Snacks</option>
-          <option value="Others">Others</option>
-        </select>
-        <input id="searchProdDash" oninput="render()" placeholder="Search product here...">
+        <select id="filterCatDash" onchange="render()"><option value="All">All Categories - Zote</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select>
+        <input id="searchProdDash" oninput="render()" placeholder="Search product here - Tafuta bidhaa...">
       </div>
-      <div style="overflow-x:auto">
-        <table><thead><tr><th>Product / Category</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action</th></tr></thead><tbody id="prodTableDash"></tbody></table>
-      </div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Product / Category - Bonyeza Edit Kubadilisha Bei</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action</th></tr></thead><tbody id="prodTableDash"></tbody></table></div>
     </section>
   </div>
 
   <!-- SALES -->
   <div class="page hidden" id="sales">
-    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard - Rudi Home</button>
     <div class="grid">
       <section>
-        <h2>Enter Sale - POS</h2>
-        <p style="background:#EDE9FE;padding:10px;border-radius:8px">Selling as: <b id="sellerName" style="color:#6D28D9"></b></p>
-        <label>Select Product *</label>
-        <select id="sProd" onchange="fillPrice()"><option value="">-- Select --</option></select>
-        <div class="flex">
-          <input id="sQty" type="number" step="0.01" placeholder="Qty e.g. 2 or 0.5" oninput="updateTotal()">
-          <select id="sUnit">
-            <option value="pieces">Pieces</option>
-            <option value="kg">Kilograms (kg)</option>
-            <option value="grams">Grams (g)</option>
-            <option value="bags">Bags</option>
-            <option value="boxes">Boxes</option>
-            <option value="packets">Packets</option>
-            <option value="bundles">Bundles</option>
-          </select>
-        </div>
-        <input id="sPrice" type="number" placeholder="Selling Price" oninput="updateTotal()">
+        <h2>🛒 Enter Sale - Hapa Unauza</h2>
+        <p style="background:#EDE9FE;padding:10px;border-radius:8px">Selling as: <b id="sellerName" style="color:#6D28D9"></b><br><span style="font-size:12px">Chagua bidhaa → Weka Qty → Angalia Total chini → Bonyeza Record Sale</span></p>
+        <label>1. Select Product * - Chagua Bidhaa</label><select id="sProd" onchange="fillPrice()"><option value="">-- Select - Chagua --</option></select>
+        <label>2. Qty - Andika Idadi</label>
+        <div class="flex"><input id="sQty" type="number" step="0.01" placeholder="Qty e.g. 2" oninput="updateTotal()"><select id="sUnit"><option value="pieces">Pieces</option><option value="kg">Kilograms (kg)</option><option value="grams">Grams (g)</option><option value="bags">Bags</option><option value="boxes">Boxes</option><option value="packets">Packets</option><option value="bundles">Bundles</option></select></div>
+        <label>3. Selling Price - Bei</label><input id="sPrice" type="number" placeholder="Selling Price" oninput="updateTotal()">
         <label>Date</label><input id="sDate" type="date">
-        <select id="sPay"><option value="Cash">Cash</option><option value="Mpesa">M-Pesa</option><option value="Debt">On Debt</option></select>
-        <input id="sCust" placeholder="Customer Name">
-        <input id="sPhone" placeholder="Customer WhatsApp e.g. 071...">
-        <label><input type="checkbox" id="needReceipt" checked style="width:auto"> Customer Needs Receipt?</label>
-        <div class="totalBox">TOTAL PRICE<br><b id="liveTotal">Ksh 0</b><br><span id="liveDetail" style="font-size:13px;color:#64748B">Select product and qty</span></div>
-        <button class="btn green" onclick="addSale()">✅ Record Sale + Show Receipt</button>
+        <select id="sPay"><option value="Cash">Cash</option><option value="Mpesa">M-Pesa</option><option value="Debt">On Debt - Deni</option></select>
+        <input id="sCust" placeholder="Customer Name - Jina la Mteja"><input id="sPhone" placeholder="Customer WhatsApp e.g. 071...">
+        <label><input type="checkbox" id="needReceipt" checked style="width:auto"> Customer Needs Receipt? - Mteja Anataka Risiti?</label>
+        <div class="totalBox">TOTAL PRICE - Jumla<br><b id="liveTotal">Ksh 0</b><br><span id="liveDetail" style="font-size:13px;color:#64748B">Select product and qty</span></div>
+        <button class="btn green" onclick="addSale()">✅ Record Sale + Show Receipt - Bonyeza Kuhifadhi Mauzo</button>
       </section>
-      <section>
-        <h2>Sales List</h2>
-        <input id="searchSale" oninput="render()" placeholder="Search...">
-        <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Product / Qty</th><th>Total</th><th>Sold By</th><th>Receipt</th></tr></thead><tbody id="saleTable"></tbody></table></div>
-      </section>
+      <section><h2>Sales List - Mauzo Uliyofanya</h2><input id="searchSale" oninput="render()" placeholder="Search..."><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Product / Qty</th><th>Total</th><th>Sold By</th><th>Receipt</th></tr></thead><tbody id="saleTable"></tbody></table></div></section>
     </div>
   </div>
 
@@ -201,21 +184,15 @@
     <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
       <section>
-        <h2>Add Product - ADMIN</h2>
-        <p style="font-size:13px;color:#64748B">Admin can change prices. Operator can see list but cannot change price.</p>
-        <input id="pName" placeholder="Product Name *">
-        <select id="pCat"><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select>
+        <h2>📦 Add Product - ADMIN - Ongeza Bidhaa Mpya</h2>
+        <input id="pName" placeholder="Product Name *"><select id="pCat"><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select>
         <select id="pUnit"><option value="kg">Kilograms (kg)</option><option value="grams">Grams (g)</option><option value="pieces">Pieces</option><option value="bags">Bags</option><option value="boxes">Boxes</option><option value="packets">Packets</option><option value="bundles">Bundles</option></select>
         <div class="flex"><input id="pBuy" type="number" placeholder="Buying Price *"><input id="pSell" type="number" placeholder="Selling Price *"></div>
         <div class="flex"><input id="pQty" type="number" step="0.01" placeholder="Stock Qty"><input id="pLow" type="number" placeholder="Low Alert At"></div>
-        <button class="btn" onclick="addProduct()">Add Product</button>
+        <button class="btn" onclick="addProduct()">Add Product - Bonyeza Kuongeza</button>
+        <button class="btn green" onclick="restoreProducts()" style="margin-top:8px">🔄 RESTORE 25 PRODUCTS</button>
       </section>
-      <section>
-        <h2>All Products - Admin & Operator Can See</h2>
-        <select id="filterCat" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select>
-        <input id="searchProd" oninput="render()" placeholder="Search...">
-        <div style="overflow-x:auto"><table><thead><tr><th>Product / Cat</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Value</th><th>Action</th></tr></thead><tbody id="prodTable"></tbody></table></div>
-      </section>
+      <section><h2>All Products - Bidhaa Zote</h2><select id="filterCat" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select><input id="searchProd" oninput="render()" placeholder="Search..."><div style="overflow-x:auto"><table><thead><tr><th>Product / Cat</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Value</th><th>Action</th></tr></thead><tbody id="prodTable"></tbody></table></div></section>
     </div>
   </div>
 
@@ -223,8 +200,8 @@
   <div class="page hidden" id="exp">
     <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
-      <section><h2>Add Expense</h2><input id="eName" placeholder="Expense e.g. Transport, Rent"><input id="eAmt" type="number" placeholder="Amount Ksh"><input id="eDate" type="date"><button class="btn orange" onclick="addExpense()">Add Expense</button></section>
-      <section><h2>Expenses</h2><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expTable"></tbody></table></div><p>Total: <b id="totalExp">Ksh 0</b></p></section>
+      <section><h2>💸 Add Expense - Weka Matumizi</h2><input id="eName" placeholder="Expense e.g. Transport, Rent"><input id="eAmt" type="number" placeholder="Amount Ksh"><input id="eDate" type="date"><button class="btn orange" onclick="addExpense()">Add Expense - Bonyeza Kuhifadhi</button></section>
+      <section><h2>Expenses - Matumizi Yote</h2><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expTable"></tbody></table></div><p>Total: <b id="totalExp">Ksh 0</b></p></section>
     </div>
   </div>
 
@@ -232,166 +209,140 @@
   <div class="page hidden" id="debt">
     <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
-      <section><h2>Add Debt</h2><select id="dType"><option value="debtor">Debtor - Customer Owes Me</option><option value="creditor">Creditor - I Owe Supplier</option></select><input id="dName" placeholder="Name"><input id="dAmt" type="number" placeholder="Amount Ksh"><input id="dDate" type="date"><input id="dNote" placeholder="Note"><button class="btn blue" onclick="addDebt()">Add Debt</button></section>
-      <section><h2>Debts</h2><p>Debtors: <b id="totalDebtor" style="color:#16A34A">Ksh 0</b> | Creditors: <b id="totalCreditor" style="color:#DC2626">Ksh 0</b></p><div style="overflow-x:auto"><table><thead><tr><th>Type / Name</th><th>Amount / Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="debtTable"></tbody></table></div></section>
+      <section><h2>📒 Add Debt - Weka Deni</h2><select id="dType"><option value="debtor">Debtor - Customer Owes Me - Mteja Anakudai</option><option value="creditor">Creditor - I Owe Supplier - Unamdai Supplier</option></select><input id="dName" placeholder="Name"><input id="dAmt" type="number" placeholder="Amount Ksh"><input id="dDate" type="date"><input id="dNote" placeholder="Note"><button class="btn blue" onclick="addDebt()">Add Debt - Bonyeza Kuhifadhi</button></section>
+      <section><h2>Debts - Madeni Yote</h2><p>Debtors: <b id="totalDebtor" style="color:#16A34A">Ksh 0</b> | Creditors: <b id="totalCreditor" style="color:#DC2626">Ksh 0</b></p><div style="overflow-x:auto"><table><thead><tr><th>Type / Name</th><th>Amount / Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="debtTable"></tbody></table></div></section>
     </div>
   </div>
 
   <!-- REPORTS -->
   <div class="page hidden" id="reports">
     <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
-    <section><h2>Reports</h2><input id="repDate" type="date" onchange="render()"><div id="reportBox" style="background:#F5F3FF;padding:15px;border-radius:10px"></div></section>
+    <section><h2>📈 Reports - Faida</h2><input id="repDate" type="date" onchange="render()"><div id="reportBox" style="background:#F5F3FF;padding:15px;border-radius:10px"></div></section>
   </div>
 
-  <!-- ============ ADMIN - PRODUCTS LIST HAPA PIA ============ -->
+  <!-- ADMIN -->
   <div class="page hidden" id="admin">
-    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard - Rudi Home</button>
     <div class="grid">
       <section>
         <h2>🔐 Admin Password - 1234</h2>
-        <p>Admin Phone (for Forgot): <b id="adminPhoneDisplay"></b></p>
+        <p>Admin Phone: <b id="adminPhoneDisplay"></b></p>
         <input id="adminPhone" placeholder="Admin Phone e.g. 071...">
         <div class="passWrap"><input id="newAdminPass" type="password" placeholder="New Admin Password"><button class="eye" onclick="toggleEye('newAdminPass', this)">👁️</button></div>
         <button class="btn" onclick="changeAdminPass()">Change Admin Password + Save Phone</button>
         <hr>
-        <h2>Add Operator - ADMIN Only</h2>
-        <p style="font-size:13px">Operator ataingia kwa <b>Contact</b> + Password. Contact haijionyeshi popote.</p>
-        <input id="opName" placeholder="Operator Full Name * e.g. Mary Wanjiru">
-        <input id="opPhone" placeholder="Operator Contact * e.g. 0712345678">
+        <h2>Add Operator - Ongeza Mhudumu</h2>
+        <input id="opName" placeholder="Operator Full Name *"><input id="opPhone" placeholder="Operator Contact * e.g. 0712345678">
         <div class="passWrap"><input id="opPass" type="password" placeholder="Operator Password * e.g. 1234"><button class="eye" onclick="toggleEye('opPass', this)">👁️</button></div>
-        <button class="btn" onclick="addOperator()">Add Operator</button>
+        <button class="btn" onclick="addOperator()">Add Operator - Bonyeza Kuongeza</button>
         <div id="opList"></div>
       </section>
       <section>
         <h2>Shop Settings</h2>
-        <input id="shopName" placeholder="Shop Name">
-        <button class="btn green" onclick="saveShop()">Save Shop Name</button>
+        <input id="shopName" placeholder="Shop Name"><button class="btn green" onclick="saveShop()">Save Shop Name</button>
         <hr>
-        <h3>💾 Manual Backup</h3>
+        <button class="btn green" onclick="restoreProducts()" style="margin-bottom:8px">🔄 RESTORE 25 PRODUCTS</button>
         <button class="btn blue" onclick="backupEmail()" style="margin-bottom:8px">📧 Backup via Email</button>
         <button class="btn orange" onclick="backupDrive()">☁️ Backup to Google Drive</button>
         <hr>
-        <button class="btn" style="background:#64748B" onclick="resetDemo()">🔄 Reset to Demo (Fix Operator Password)</button><br><br>
         <button class="btn red" style="width:100%;padding:12px" onclick="clearAll()">Clear All Data</button>
-        <br><br>
-        <button class="btn" style="background:#64748B" onclick="goBack()">← Back to Dashboard</button>
+        <br><br><button class="btn" style="background:#64748B" onclick="goBack()">← Back to Dashboard</button>
       </section>
     </div>
-
-    <!-- ===== PRODUCTS LIST KWENYE ADMIN SIDE - ADMIN ANAONA NA KUBADILISHA BEI ===== -->
     <section>
-      <h2>📦 Products List - Admin Side (Admin Can Change Prices Here Too)</h2>
-      <p style="font-size:13px;color:#64748B">Hapa Admin anaona bidhaa zote na anaweza kubadilisha bei moja kwa moja. Operator haoni hii sehemu ya kubadilisha bei.</p>
-      <div class="flex">
-        <select id="filterCatAdmin" onchange="render()">
-          <option value="All">All Categories</option>
-          <option value="Groceries">Groceries</option>
-          <option value="Foodstuffs">Foodstuffs</option>
-          <option value="Utensils">Utensils</option>
-          <option value="Snacks">Snacks</option>
-          <option value="Others">Others</option>
-        </select>
-        <input id="searchProdAdmin" oninput="render()" placeholder="Search product in Admin...">
-      </div>
-      <div style="overflow-x:auto">
-        <table><thead><tr><th>Product / Category</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action - Change Price</th></tr></thead><tbody id="prodTableAdmin"></tbody></table>
-      </div>
+      <h2>📦 Products List - Admin Side - Hapa Admin Anabadilisha Bei</h2>
+      <button class="btn green" onclick="restoreProducts()" style="margin-bottom:12px">🔄 RESTORE 25 PRODUCTS</button>
+      <div class="flex"><select id="filterCatAdmin" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select><input id="searchProdAdmin" oninput="render()" placeholder="Search product in Admin..."></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Product / Category</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action - Bonyeza Edit Price</th></tr></thead><tbody id="prodTableAdmin"></tbody></table></div>
     </section>
   </div>
 </div>
 
-<!-- RECEIPT -->
-<div class="modal" id="receiptModal">
-  <div class="modalBox">
-    <h2 style="text-align:center;color:#6D28D9">🧾 Receipt</h2>
-    <div class="receipt" id="receiptContent"></div>
-    <input id="receiptPhone" placeholder="Customer WhatsApp e.g. 071...">
-    <button class="btn green" onclick="sendReceiptWhatsApp()">📱 Send via WhatsApp</button>
-    <button class="btn blue" onclick="printReceipt()" style="margin-top:8px">🖨 Print Receipt</button>
-    <button class="btn" style="background:#64748B;margin-top:8px" onclick="closeReceipt()">Close</button>
-  </div>
-</div>
-
-<!-- FORGOT -->
-<div class="modal" id="forgotModal">
-  <div class="modalBox">
-    <h2 style="color:#6D28D9">🔑 Forgot Admin Password</h2>
-    <p style="font-size:13px">Enter Admin Phone Number to reset. Operator: Contact Shop Admin.</p>
-    <input id="forgotPhone" placeholder="Admin Phone e.g. 071...">
-    <div class="passWrap"><input id="forgotNewPass" type="password" placeholder="New Password"><button class="eye" onclick="toggleEye('forgotNewPass', this)">👁️</button></div>
-    <button class="btn green" onclick="resetAdminPass()">Reset Password</button>
-    <button class="btn" style="background:#64748B;margin-top:8px" onclick="closeForgot()">Cancel</button>
-  </div>
-</div>
+<div class="modal" id="receiptModal"><div class="modalBox"><h2 style="text-align:center;color:#6D28D9">🧾 Receipt</h2><div class="receipt" id="receiptContent"></div><input id="receiptPhone" placeholder="Customer WhatsApp e.g. 071..."><button class="btn green" onclick="sendReceiptWhatsApp()">📱 Send via WhatsApp</button><button class="btn blue" onclick="printReceipt()" style="margin-top:8px">🖨 Print Receipt</button><button class="btn" style="background:#64748B;margin-top:8px" onclick="closeReceipt()">Close</button></div></div>
+<div class="modal" id="forgotModal"><div class="modalBox"><h2 style="color:#6D28D9">🔑 Forgot Admin Password</h2><p style="font-size:13px">Enter Admin Phone Number to reset. Operator: Contact Shop Admin.</p><input id="forgotPhone" placeholder="Admin Phone e.g. 071..."><div class="passWrap"><input id="forgotNewPass" type="password" placeholder="New Password"><button class="eye" onclick="toggleEye('forgotNewPass', this)">👁️</button></div><button class="btn green" onclick="resetAdminPass()">Reset Password</button><button class="btn" style="background:#64748B;margin-top:8px" onclick="closeForgot()">Cancel</button></div></div>
 
 <script>
-// ---------- LUGHA ----------
-let curLang = localStorage.getItem('barakaLang') || 'en';
-function applyLang(){
-  document.getElementById('topLangBtn').innerText = curLang==='en' ? '🌐 SW' : '🌐 EN';
-  document.getElementById('loginLangBtn').innerText = curLang==='en' ? '🌐 SW - Kiswahili' : '🌐 EN - English';
-  localStorage.setItem('barakaLang', curLang);
+// FIX: Homepage inabonyezeka - showPage ni rahisi, haina error
+let historyStack = ['dash'];
+function showPage(id, btn){
+  try{
+    document.querySelectorAll('.page').forEach(d=>d.classList.add('hidden'));
+    let el = document.getElementById(id);
+    if(el) el.classList.remove('hidden');
+    else { alert('Page ' + id + ' not found'); return; }
+    document.querySelectorAll('#mainNav button[data-page]').forEach(b=>b.classList.remove('active'));
+    let activeBtn = document.querySelector(`#mainNav button[data-page="${id}"]`);
+    if(activeBtn) activeBtn.classList.add('active');
+    if(historyStack[historyStack.length-1] !== id) historyStack.push(id);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }catch(e){ alert('Error opening page: ' + e.message); }
 }
-function toggleLang(){ curLang = curLang==='en' ? 'sw' : 'en'; applyLang(); }
-function toggleEye(id, btn){
-  let inp = document.getElementById(id);
-  if(inp.type === 'password'){ inp.type='text'; btn.innerText='🙈'; }
-  else { inp.type='password'; btn.innerText='👁️'; }
+function goBack(){
+  if(historyStack.length > 1){
+    historyStack.pop(); let prev = historyStack[historyStack.length-1];
+    document.querySelectorAll('.page').forEach(d=>d.classList.add('hidden'));
+    document.getElementById(prev).classList.remove('hidden');
+    document.querySelectorAll('#mainNav button[data-page]').forEach(b=>b.classList.remove('active'));
+    let activeBtn = document.querySelector(`#mainNav button[data-page="${prev}"]`);
+    if(activeBtn) activeBtn.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  } else { showPage('dash', null); }
 }
-function showToast(msg){
-  let t = document.getElementById('toast');
-  t.innerText = msg;
-  t.style.display = 'block';
-  setTimeout(()=>{ t.style.display='none'; }, 3000);
-}
-function hardReset(){
-  if(confirm('Reset? Data za zamani zitafutwa na password itarudi 1234.')){
-    localStorage.removeItem('barakaShop');
-    localStorage.removeItem('mamuuShop');
-    sessionStorage.clear();
-    location.reload();
-  }
-}
+function switchToOperator(){ if(confirm('Switch to Operator View?')){ doLogout(); } }
 
-// ---------- DATA ----------
+let curLang = localStorage.getItem('barakaLang') || 'en';
+function applyLang(){ try{ document.getElementById('loginLangBtn') && (document.getElementById('loginLangBtn').innerText = curLang==='en' ? '🌐 SW' : '🌐 EN'); }catch(e){} }
+function toggleLang(){ curLang = curLang==='en' ? 'sw' : 'en'; applyLang(); }
+function toggleEye(id, btn){ let inp = document.getElementById(id); if(inp.type === 'password'){ inp.type='text'; btn.innerText='🙈'; } else { inp.type='password'; btn.innerText='👁️'; } }
+function showToast(msg){ let t = document.getElementById('toast'); t.innerText = msg; t.style.display = 'block'; setTimeout(()=>{ t.style.display='none'; }, 3000); }
+function hardReset(){ if(confirm('Reset? Data za zamani zitafutwa na password itarudi 1234.')){ localStorage.removeItem('barakaShop'); localStorage.removeItem('mamuuShop'); sessionStorage.clear(); location.reload(); } }
+function getDemoProducts(){
+  return [
+    { id:1, name:'Cooking Oil 1L', cat:'Groceries', unit:'pieces', buy:350, sell:420, qty:12, low:3 },
+    { id:2, name:'Soap Bar', cat:'Groceries', unit:'pieces', buy:90, sell:130, qty:20, low:5 },
+    { id:3, name:'Detergent Powder 1kg', cat:'Groceries', unit:'packets', buy:220, sell:280, qty:15, low:3 },
+    { id:4, name:'Toothpaste', cat:'Groceries', unit:'pieces', buy:150, sell:200, qty:18, low:5 },
+    { id:5, name:'Salt 1kg', cat:'Groceries', unit:'packets', buy:80, sell:110, qty:30, low:10 },
+    { id:6, name:'Sugar 1kg', cat:'Foodstuffs', unit:'kg', buy:150, sell:180, qty:25, low:5 },
+    { id:7, name:'Rice 1kg', cat:'Foodstuffs', unit:'kg', buy:160, sell:200, qty:18, low:5 },
+    { id:8, name:'Maize Flour 2kg', cat:'Foodstuffs', unit:'bags', buy:240, sell:290, qty:10, low:2 },
+    { id:9, name:'Wheat Flour 2kg', cat:'Foodstuffs', unit:'bags', buy:260, sell:310, qty:8, low:2 },
+    { id:10, name:'Beans 1kg', cat:'Foodstuffs', unit:'kg', buy:180, sell:220, qty:14, low:3 },
+    { id:11, name:'Sufuria Large', cat:'Utensils', unit:'pieces', buy:800, sell:1100, qty:6, low:2 },
+    { id:12, name:'Plate Set', cat:'Utensils', unit:'pieces', buy:400, sell:550, qty:9, low:2 },
+    { id:13, name:'Cup Set', cat:'Utensils', unit:'pieces', buy:300, sell:420, qty:11, low:2 },
+    { id:14, name:'Knife Set', cat:'Utensils', unit:'pieces', buy:250, sell:350, qty:7, low:2 },
+    { id:15, name:'Bucket 20L', cat:'Utensils', unit:'pieces', buy:350, sell:480, qty:10, low:3 },
+    { id:16, name:'Biscuits', cat:'Snacks', unit:'packets', buy:40, sell:60, qty:30, low:10 },
+    { id:17, name:'Bread', cat:'Snacks', unit:'packets', buy:60, sell:80, qty:20, low:5 },
+    { id:18, name:'Soda 500ml', cat:'Snacks', unit:'pieces', buy:55, sell:80, qty:24, low:5 },
+    { id:19, name:'Crisps', cat:'Snacks', unit:'packets', buy:30, sell:50, qty:28, low:10 },
+    { id:20, name:'Chocolate', cat:'Snacks', unit:'pieces', buy:70, sell:100, qty:16, low:5 },
+    { id:21, name:'Torch Battery', cat:'Others', unit:'pieces', buy:50, sell:80, qty:22, low:5 },
+    { id:22, name:'Matches Box', cat:'Others', unit:'boxes', buy:20, sell:35, qty:40, low:10 },
+    { id:23, name:'Candle', cat:'Others', unit:'pieces', buy:30, sell:50, qty:25, low:5 },
+    { id:24, name:'Exercise Book', cat:'Others', unit:'pieces', buy:45, sell:65, qty:35, low:10 },
+    { id:25, name:'Pen', cat:'Others', unit:'pieces', buy:15, sell:30, qty:50, low:10 }
+  ];
+}
+function restoreProducts(){
+  shop.products = getDemoProducts();
+  localStorage.setItem('barakaShop', JSON.stringify(shop));
+  render();
+  showToast('✅ 25 Products Restored!');
+  alert('25 Products Restored! Sasa unaona list yote.');
+}
 let shop = JSON.parse(localStorage.getItem('barakaShop') || 'null');
 if(localStorage.getItem('mamuuShop')) localStorage.removeItem('mamuuShop');
 function getDemoData(){
   return {
-    name:'BARAKA SHOP',
-    adminPhone:'0712345678',
+    name:'BARAKA SHOP', adminPhone:'0712345678',
     users:[
       { name:'Shop Owner - Admin', user:'admin', phone:'0712345678', pass:'1234', role:'admin' },
       { name:'Mary Wanjiru', user:'0712345678', phone:'0712345678', pass:'1234', role:'operator' },
       { name:'Kevin Otieno', user:'0701234567', phone:'0701234567', pass:'1234', role:'operator' }
     ],
-    products:[
-      { id:1, name:'Cooking Oil 1L', cat:'Groceries', unit:'pieces', buy:350, sell:420, qty:12, low:3 },
-      { id:2, name:'Soap Bar', cat:'Groceries', unit:'pieces', buy:90, sell:130, qty:20, low:5 },
-      { id:3, name:'Detergent Powder 1kg', cat:'Groceries', unit:'packets', buy:220, sell:280, qty:15, low:3 },
-      { id:4, name:'Toothpaste', cat:'Groceries', unit:'pieces', buy:150, sell:200, qty:18, low:5 },
-      { id:5, name:'Salt 1kg', cat:'Groceries', unit:'packets', buy:80, sell:110, qty:30, low:10 },
-      { id:6, name:'Sugar 1kg', cat:'Foodstuffs', unit:'kg', buy:150, sell:180, qty:25, low:5 },
-      { id:7, name:'Rice 1kg', cat:'Foodstuffs', unit:'kg', buy:160, sell:200, qty:18, low:5 },
-      { id:8, name:'Maize Flour 2kg', cat:'Foodstuffs', unit:'bags', buy:240, sell:290, qty:10, low:2 },
-      { id:9, name:'Wheat Flour 2kg', cat:'Foodstuffs', unit:'bags', buy:260, sell:310, qty:8, low:2 },
-      { id:10, name:'Beans 1kg', cat:'Foodstuffs', unit:'kg', buy:180, sell:220, qty:14, low:3 },
-      { id:11, name:'Sufuria Large', cat:'Utensils', unit:'pieces', buy:800, sell:1100, qty:6, low:2 },
-      { id:12, name:'Plate Set', cat:'Utensils', unit:'pieces', buy:400, sell:550, qty:9, low:2 },
-      { id:13, name:'Cup Set', cat:'Utensils', unit:'pieces', buy:300, sell:420, qty:11, low:2 },
-      { id:14, name:'Knife Set', cat:'Utensils', unit:'pieces', buy:250, sell:350, qty:7, low:2 },
-      { id:15, name:'Bucket 20L', cat:'Utensils', unit:'pieces', buy:350, sell:480, qty:10, low:3 },
-      { id:16, name:'Biscuits', cat:'Snacks', unit:'packets', buy:40, sell:60, qty:30, low:10 },
-      { id:17, name:'Bread', cat:'Snacks', unit:'packets', buy:60, sell:80, qty:20, low:5 },
-      { id:18, name:'Soda 500ml', cat:'Snacks', unit:'pieces', buy:55, sell:80, qty:24, low:5 },
-      { id:19, name:'Crisps', cat:'Snacks', unit:'packets', buy:30, sell:50, qty:28, low:10 },
-      { id:20, name:'Chocolate', cat:'Snacks', unit:'pieces', buy:70, sell:100, qty:16, low:5 },
-      { id:21, name:'Torch Battery', cat:'Others', unit:'pieces', buy:50, sell:80, qty:22, low:5 },
-      { id:22, name:'Matches Box', cat:'Others', unit:'boxes', buy:20, sell:35, qty:40, low:10 },
-      { id:23, name:'Candle', cat:'Others', unit:'pieces', buy:30, sell:50, qty:25, low:5 },
-      { id:24, name:'Exercise Book', cat:'Others', unit:'pieces', buy:45, sell:65, qty:35, low:10 },
-      { id:25, name:'Pen', cat:'Others', unit:'pieces', buy:15, sell:30, qty:50, low:10 }
-    ],
+    products: getDemoProducts(),
     sales:[], expenses:[],
     debts:[ { id:1, type:'debtor', name:'Mama Njoroge', amt:900, date:'2026-12-12', note:'2kg Sugar', status:'Unpaid' } ]
   };
@@ -403,31 +354,20 @@ if(!shop){
   shop.expenses = [{ id:1, name:'Transport', amt:500, date:t }];
   localStorage.setItem('barakaShop', JSON.stringify(shop));
 }
-// Kama products zimefutwa kimakosa, rudisha demo products
 if(!shop.products || shop.products.length === 0){
-  shop.products = getDemoData().products;
+  shop.products = getDemoProducts();
   localStorage.setItem('barakaShop', JSON.stringify(shop));
 }
-
 let currentUser = null;
 let lastSale = null;
-let historyStack = ['dash'];
-
-function save(){ localStorage.setItem('barakaShop', JSON.stringify(shop)); render(); }
+function save(){ try{ localStorage.setItem('barakaShop', JSON.stringify(shop)); render(); }catch(e){ alert('Save error: '+e.message); } }
 function todayStr(){ return new Date().toISOString().slice(0,10); }
 document.getElementById('today').innerText = todayStr();
 document.getElementById('sDate').value = todayStr();
 document.getElementById('eDate').value = todayStr();
 document.getElementById('dDate').value = todayStr();
 document.getElementById('repDate').value = todayStr();
-
-function normalizeContact(p){
-  let n = String(p).replace(/\D/g,'');
-  if(n.startsWith('254')) n = '0' + n.slice(3);
-  return n;
-}
-
-// ---------- LOGIN ----------
+function normalizeContact(p){ let n = String(p).replace(/\D/g,''); if(n.startsWith('254')) n = '0' + n.slice(3); return n; }
 function updateLoginHint(){
   let role = loginRole.value;
   if(role === 'admin'){
@@ -449,27 +389,16 @@ function updateLoginHint(){
 }
 updateLoginHint();
 function doLogin(){
-  let role = loginRole.value;
-  let u = loginUser.value.trim();
-  let p = loginPass.value;
-  let found = null;
+  let role = loginRole.value; let u = loginUser.value.trim(); let p = loginPass.value; let found = null;
   if(role === 'admin'){ found = shop.users.find(x => x.role==='admin' && x.pass===p); }
-  else {
-    let norm = normalizeContact(u);
-    found = shop.users.find(x => { if(x.role !== 'operator') return false; let stored = normalizeContact(x.phone || x.user || ''); return stored === norm && x.pass === p; });
-  }
-  if(!found){
-    loginErr.style.display='block';
-    loginErr.innerText = role==='admin' ? 'Wrong Admin Password! Try 1234 or press RESET' : 'Wrong Contact or Password! Try 0712345678 / 1234. If forgot, contact Shop Admin or press RESET.';
-    return;
-  }
+  else { let norm = normalizeContact(u); found = shop.users.find(x => { if(x.role !== 'operator') return false; let stored = normalizeContact(x.phone || x.user || ''); return stored === norm && x.pass === p; }); }
+  if(!found){ loginErr.style.display='block'; loginErr.innerText = role==='admin' ? 'Wrong Admin Password! Try 1234 or press RESET' : 'Wrong Contact or Password! Try 0712345678 / 1234.'; return; }
   currentUser = found;
   sessionStorage.setItem('barakaUser', JSON.stringify({name:found.name, role:found.role}));
   document.getElementById('login').style.display = 'none';
   document.getElementById('who').innerText = found.role.toUpperCase() + ' : ' + found.name + ' - ' + shop.name;
   if(found.role !== 'admin') document.getElementById('adminTab').style.display = 'none';
-  showToast('✅ Welcome ' + found.name);
-  render();
+  showToast('✅ Welcome ' + found.name); render();
 }
 function doLogout(){ sessionStorage.removeItem('barakaUser'); location.reload(); }
 let savedUser = sessionStorage.getItem('barakaUser');
@@ -481,337 +410,135 @@ if(savedUser){
   if(currentUser.role !== 'admin') document.getElementById('adminTab').style.display = 'none';
 }
 function isAdmin(){ return currentUser && currentUser.role==='admin'; }
-
-// FIX: show() inaficha .page tu, sio nav
-function show(id, btn){
-  document.querySelectorAll('.page').forEach(d=>d.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('#mainNav button[data-page]').forEach(b=>b.classList.remove('active'));
-  let activeBtn = document.querySelector(`#mainNav button[data-page="${id}"]`);
-  if(activeBtn) activeBtn.classList.add('active');
-  if(historyStack[historyStack.length-1] !== id){ historyStack.push(id); }
-  if(historyStack.length > 10) historyStack.shift();
-}
-function goBack(){
-  if(historyStack.length > 1){
-    historyStack.pop();
-    let prev = historyStack[historyStack.length-1];
-    document.querySelectorAll('.page').forEach(d=>d.classList.add('hidden'));
-    document.getElementById(prev).classList.remove('hidden');
-    document.querySelectorAll('#mainNav button[data-page]').forEach(b=>b.classList.remove('active'));
-    let activeBtn = document.querySelector(`#mainNav button[data-page="${prev}"]`);
-    if(activeBtn) activeBtn.classList.add('active');
-  } else { show('dash', null); }
-}
-function switchToOperator(){ if(confirm('Switch to Operator View?')){ doLogout(); } }
-
 function updateTotal(){
   let p = shop.products.find(x=>x.id==sProd.value);
-  let qty = parseFloat(sQty.value) || 0;
-  let price = parseFloat(sPrice.value) || (p ? p.sell : 0);
-  let unit = sUnit.value;
-  let total = qty * price;
-  if(unit==='grams' && p && p.unit==='kg') total = (qty/1000) * price;
+  let qty = parseFloat(sQty.value) || 0; let price = parseFloat(sPrice.value) || (p ? p.sell : 0); let unit = sUnit.value;
+  let total = qty * price; if(unit==='grams' && p && p.unit==='kg') total = (qty/1000) * price;
   document.getElementById('liveTotal').innerText = 'Ksh ' + total.toLocaleString();
   document.getElementById('liveDetail').innerText = p ? `${p.name} - ${qty} ${unit} x Ksh ${price}` : 'Select product and qty';
 }
-
 function forgotPass(e){ e.preventDefault(); document.getElementById('forgotModal').style.display='flex'; }
 function closeForgot(){ document.getElementById('forgotModal').style.display='none'; }
 function resetAdminPass(){
-  let phone = normalizeContact(forgotPhone.value.trim());
-  let newPass = forgotNewPass.value.trim();
-  let admin = shop.users.find(x=>x.role==='admin');
+  let phone = normalizeContact(forgotPhone.value.trim()); let newPass = forgotNewPass.value.trim(); let admin = shop.users.find(x=>x.role==='admin');
   if(!phone || !newPass) return alert('Enter phone and new password');
   let adminPhoneNorm = normalizeContact(admin.phone || '');
   if(adminPhoneNorm !== phone) return alert('Phone does not match Admin phone! Try 0712345678');
   admin.pass = newPass; save(); closeForgot(); alert('Password Reset! Login now'); showToast('✅ Password Reset!');
 }
-
-function exportBackup(){
-  let blob = new Blob([JSON.stringify(shop, null, 2)], {type:'application/json'});
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = shop.name + '-BACKUP-' + todayStr() + '.json';
-  a.click(); showToast('✅ Backup Downloaded!');
-}
-function backupEmail(){
-  let summary = `Shop: ${shop.name}\nProducts: ${shop.products.length}\nSales: ${shop.sales.length}\nDate: ${todayStr()}`;
-  window.open('mailto:?subject=' + encodeURIComponent('BACKUP - '+shop.name) + '&body=' + encodeURIComponent(summary), '_blank');
-  exportBackup();
-}
-function backupDrive(){
-  exportBackup();
-  alert('Backup Downloaded! Now:\n1. Open Google Drive\n2. + New > File Upload\n3. Select file');
-  window.open('https://drive.google.com/drive/my-drive', '_blank');
-}
-function importBackup(e){
-  let f = e.target.files[0]; if(!f) return;
-  let r = new FileReader();
-  r.onload = function(){ try{ shop = JSON.parse(r.result); save(); alert('Backup Restored!'); } catch(err){ alert('Invalid file'); } };
-  r.readAsText(f);
-}
-function resetDemo(){
-  if(confirm('Reset to Demo? Operator password will be 1234.')){
-    shop = getDemoData();
-    let t = todayStr();
-    shop.sales = [{ id:1, prod:'Sugar 1kg', qty:2, unit:'kg', price:180, total:360, pay:'Cash', cust:'Walk-in', phone:'', date:t, op:'Mary Wanjiru', buy:150 }];
-    save(); showToast('✅ Demo Reset! Operator: 0712345678 / 1234');
-  }
-}
-
-function addProduct(){
-  if(!isAdmin()) return alert('Only ADMIN can add product!');
-  if(!pName.value.trim() || !pBuy.value || !pSell.value) return alert('Fill all');
-  shop.products.push({ id:Date.now(), name:pName.value.trim(), cat:pCat.value, unit:pUnit.value, buy:parseFloat(pBuy.value), sell:parseFloat(pSell.value), qty:parseFloat(pQty.value)||0, low:parseFloat(pLow.value)||5 });
-  ['pName','pBuy','pSell','pQty','pLow'].forEach(i=>document.getElementById(i).value='');
-  save(); showToast('✅ Product Added - SAVED!');
-}
-function editPrice(id){
-  if(!isAdmin()) return alert('Only ADMIN can change price! Operator can only see.');
-  let p = shop.products.find(x=>x.id==id);
-  let nb = prompt('New BUYING Price for ' + p.name + ':', p.buy); if(nb===null) return;
-  let ns = prompt('New SELLING Price for ' + p.name + ':', p.sell); if(ns===null) return;
-  p.buy = parseFloat(nb)||p.buy; p.sell = parseFloat(ns)||p.sell; save(); showToast('✅ Price Changed - SAVED!');
-}
-function addStock(id){
-  if(!isAdmin()) return alert('Only ADMIN!');
-  let q = prompt('Add how much?'); if(!q) return;
-  let p = shop.products.find(x=>x.id==id); p.qty += parseFloat(q); save(); showToast('✅ Stock Added - SAVED!');
-}
-function delProd(id){
-  if(!isAdmin()) return alert('Only ADMIN!');
-  if(confirm('Delete?')){ shop.products = shop.products.filter(x=>x.id!=id); save(); }
-}
-function fillPrice(){
-  let p = shop.products.find(x=>x.id==sProd.value);
-  if(p){ sPrice.value = p.sell; sUnit.value = p.unit; updateTotal(); }
-}
-
+function exportBackup(){ let blob = new Blob([JSON.stringify(shop, null, 2)], {type:'application/json'}); let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = shop.name + '-BACKUP-' + todayStr() + '.json'; a.click(); showToast('✅ Backup Downloaded!'); }
+function backupEmail(){ let summary = `Shop: ${shop.name}\nProducts: ${shop.products.length}\nSales: ${shop.sales.length}\nDate: ${todayStr()}`; window.open('mailto:?subject=' + encodeURIComponent('BACKUP - '+shop.name) + '&body=' + encodeURIComponent(summary), '_blank'); exportBackup(); }
+function backupDrive(){ exportBackup(); alert('Backup Downloaded! Now:\n1. Open Google Drive\n2. + New > File Upload\n3. Select file'); window.open('https://drive.google.com/drive/my-drive', '_blank'); }
+function importBackup(e){ let f = e.target.files[0]; if(!f) return; let r = new FileReader(); r.onload = function(){ try{ shop = JSON.parse(r.result); save(); alert('Backup Restored!'); } catch(err){ alert('Invalid file'); } }; r.readAsText(f); }
+function resetDemo(){ if(confirm('Reset to Demo?')){ shop = getDemoData(); let t = todayStr(); shop.sales = [{ id:1, prod:'Sugar 1kg', qty:2, unit:'kg', price:180, total:360, pay:'Cash', cust:'Walk-in', phone:'', date:t, op:'Mary Wanjiru', buy:150 }]; save(); showToast('✅ Demo Reset!'); } }
+function addProduct(){ if(!isAdmin()) return alert('Only ADMIN!'); if(!pName.value.trim() || !pBuy.value || !pSell.value) return alert('Fill all'); shop.products.push({ id:Date.now(), name:pName.value.trim(), cat:pCat.value, unit:pUnit.value, buy:parseFloat(pBuy.value), sell:parseFloat(pSell.value), qty:parseFloat(pQty.value)||0, low:parseFloat(pLow.value)||5 }); ['pName','pBuy','pSell','pQty','pLow'].forEach(i=>document.getElementById(i).value=''); save(); showToast('✅ Product Added - SAVED!'); }
+function editPrice(id){ if(!isAdmin()) return alert('Only ADMIN can change price!'); let p = shop.products.find(x=>x.id==id); let nb = prompt('New BUYING Price for ' + p.name + ':', p.buy); if(nb===null) return; let ns = prompt('New SELLING Price for ' + p.name + ':', p.sell); if(ns===null) return; p.buy = parseFloat(nb)||p.buy; p.sell = parseFloat(ns)||p.sell; save(); showToast('✅ Price Changed - SAVED!'); }
+function addStock(id){ if(!isAdmin()) return alert('Only ADMIN!'); let q = prompt('Add how much?'); if(!q) return; let p = shop.products.find(x=>x.id==id); p.qty += parseFloat(q); save(); showToast('✅ Stock Added - SAVED!'); }
+function delProd(id){ if(!isAdmin()) return alert('Only ADMIN!'); if(confirm('Delete?')){ shop.products = shop.products.filter(x=>x.id!=id); save(); } }
+function fillPrice(){ let p = shop.products.find(x=>x.id==sProd.value); if(p){ sPrice.value = p.sell; sUnit.value = p.unit; updateTotal(); } }
 function addSale(){
-  if(!sProd.value) return alert('Select Product first!');
-  if(!sQty.value || parseFloat(sQty.value) <= 0) return alert('Enter Qty! e.g. 2');
-  let p = shop.products.find(x=>x.id==sProd.value);
-  let qty = parseFloat(sQty.value); let unit = sUnit.value;
-  let qtyInStock = qty;
-  if(unit==='grams' && p.unit==='kg') qtyInStock = qty/1000;
-  if(unit==='kg' && p.unit==='grams') qtyInStock = qty*1000;
+  if(!sProd.value) return alert('Select Product first!'); if(!sQty.value || parseFloat(sQty.value) <= 0) return alert('Enter Qty!');
+  let p = shop.products.find(x=>x.id==sProd.value); let qty = parseFloat(sQty.value); let unit = sUnit.value;
+  let qtyInStock = qty; if(unit==='grams' && p.unit==='kg') qtyInStock = qty/1000; if(unit==='kg' && p.unit==='grams') qtyInStock = qty*1000;
   if(qtyInStock > p.qty) return alert('Not enough stock! Available: ' + p.qty + ' ' + p.unit);
-  let price = parseFloat(sPrice.value) || p.sell;
-  let total = qty * price;
-  if(unit==='grams' && p.unit==='kg') total = (qty/1000)*p.sell;
-  p.qty -= qtyInStock;
-  let sellerName = currentUser ? currentUser.name : 'Unknown';
+  let price = parseFloat(sPrice.value) || p.sell; let total = qty * price; if(unit==='grams' && p.unit==='kg') total = (qty/1000)*p.sell;
+  p.qty -= qtyInStock; let sellerName = currentUser ? currentUser.name : 'Unknown';
   let sale = { id:Date.now(), prod:p.name, qty:qty, unit:unit, price:price, total:total, pay:sPay.value, cust:sCust.value.trim()||'Walk-in', phone:sPhone.value.trim(), date:sDate.value||todayStr(), op:sellerName, buy:p.buy };
   shop.sales.push(sale); lastSale = sale;
-  if(sPay.value==='Debt' && sCust.value.trim()) shop.debts.push({ id:Date.now(), type:'debtor', name:sCust.value.trim(), amt:total, date:sale.date, note:qty+' '+unit+' '+p.name+' - Sold by '+sellerName, status:'Unpaid' });
-  localStorage.setItem('barakaShop', JSON.stringify(shop));
-  showToast('✅ SAVED! Sale Ksh ' + total.toLocaleString() + ' - by ' + sellerName);
-  sQty.value=''; sCust.value=''; sPhone.value='';
-  document.getElementById('liveTotal').innerText = 'Ksh 0';
-  document.getElementById('liveDetail').innerText = 'Select product and qty';
-  render();
+  if(sPay.value==='Debt' && sCust.value.trim()) shop.debts.push({ id:Date.now(), type:'debtor', name:sCust.value.trim(), amt:total, date:sale.date, note:qty+' '+unit+' '+p.name, status:'Unpaid' });
+  localStorage.setItem('barakaShop', JSON.stringify(shop)); showToast('✅ SAVED! Sale Ksh ' + total.toLocaleString());
+  sQty.value=''; sCust.value=''; sPhone.value=''; document.getElementById('liveTotal').innerText = 'Ksh 0'; document.getElementById('liveDetail').innerText = 'Select product and qty'; render();
   if(document.getElementById('needReceipt').checked){ setTimeout(()=>{ showReceipt(sale); }, 500); }
 }
-
-function addExpense(){
-  if(!eName.value.trim() || !eAmt.value) return alert('Fill');
-  shop.expenses.push({ id:Date.now(), name:eName.value.trim(), amt:parseFloat(eAmt.value), date:eDate.value||todayStr() });
-  eName.value=''; eAmt.value=''; save(); showToast('✅ Expense SAVED!');
-}
-function addDebt(){
-  if(!dName.value.trim() || !dAmt.value) return alert('Fill');
-  shop.debts.push({ id:Date.now(), type:dType.value, name:dName.value.trim(), amt:parseFloat(dAmt.value), date:dDate.value||todayStr(), note:dNote.value, status:'Unpaid' });
-  dName.value=''; dAmt.value=''; dNote.value=''; save(); showToast('✅ Debt SAVED!');
-}
+function addExpense(){ if(!eName.value.trim() || !eAmt.value) return alert('Fill'); shop.expenses.push({ id:Date.now(), name:eName.value.trim(), amt:parseFloat(eAmt.value), date:eDate.value||todayStr() }); eName.value=''; eAmt.value=''; save(); showToast('✅ Expense SAVED!'); }
+function addDebt(){ if(!dName.value.trim() || !dAmt.value) return alert('Fill'); shop.debts.push({ id:Date.now(), type:dType.value, name:dName.value.trim(), amt:parseFloat(dAmt.value), date:dDate.value||todayStr(), note:dNote.value, status:'Unpaid' }); dName.value=''; dAmt.value=''; dNote.value=''; save(); showToast('✅ Debt SAVED!'); }
 function payDebt(id){ let d = shop.debts.find(x=>x.id==id); d.status = d.status==='Paid' ? 'Unpaid' : 'Paid'; save(); }
 function delItem(type, id){ if(confirm('Delete?')){ shop[type] = shop[type].filter(x=>x.id!=id); save(); } }
-
-function changeAdminPass(){
-  if(!isAdmin()) return alert('Only ADMIN!');
-  let admin = shop.users.find(x=>x.role==='admin');
-  if(adminPhone.value.trim()){ admin.phone = normalizeContact(adminPhone.value.trim()); shop.adminPhone = admin.phone; }
-  if(newAdminPass.value.trim()){ admin.pass = newAdminPass.value.trim(); }
-  newAdminPass.value=''; save(); alert('Admin Saved!'); showToast('✅ Admin Saved!');
-}
-function addOperator(){
-  if(!isAdmin()) return alert('Only ADMIN!');
-  if(!opName.value.trim() || !opPhone.value.trim() || !opPass.value) return alert('Fill Name, Contact, Password');
-  let phone = normalizeContact(opPhone.value.trim());
-  if(shop.users.find(x=>normalizeContact(x.phone||'')===phone)) return alert('Contact exists!');
-  shop.users.push({ name:opName.value.trim(), user:phone, phone:phone, pass:opPass.value, role:'operator' });
-  let msg = `Hi ${opName.value.trim()}, you are OPERATOR for ${shop.name}. Login Contact: ${phone} | Password: ${opPass.value}`;
-  opName.value=''; opPhone.value=''; opPass.value=''; save(); showToast('✅ Operator Added - SAVED!'); alert('Operator Added!\n' + msg);
-}
+function changeAdminPass(){ if(!isAdmin()) return alert('Only ADMIN!'); let admin = shop.users.find(x=>x.role==='admin'); if(adminPhone.value.trim()){ admin.phone = normalizeContact(adminPhone.value.trim()); shop.adminPhone = admin.phone; } if(newAdminPass.value.trim()){ admin.pass = newAdminPass.value.trim(); } newAdminPass.value=''; save(); alert('Admin Saved!'); }
+function addOperator(){ if(!isAdmin()) return alert('Only ADMIN!'); if(!opName.value.trim() || !opPhone.value.trim() || !opPass.value) return alert('Fill Name, Contact, Password'); let phone = normalizeContact(opPhone.value.trim()); if(shop.users.find(x=>normalizeContact(x.phone||'')===phone)) return alert('Contact exists!'); shop.users.push({ name:opName.value.trim(), user:phone, phone:phone, pass:opPass.value, role:'operator' }); opName.value=''; opPhone.value=''; opPass.value=''; save(); showToast('✅ Operator Added!'); }
 function delOperator(phone){ if(!isAdmin()) return; if(confirm('Remove operator?')){ shop.users = shop.users.filter(x=>normalizeContact(x.phone||'')!==normalizeContact(phone)); save(); } }
-function saveShop(){
-  shop.name = shopName.value.trim() || shop.name;
-  document.getElementById('who').innerText = currentUser.role.toUpperCase() + ' : ' + currentUser.name + ' - ' + shop.name;
-  save(); showToast('✅ Shop Saved!');
-}
+function saveShop(){ shop.name = shopName.value.trim() || shop.name; document.getElementById('who').innerText = currentUser.role.toUpperCase() + ' : ' + currentUser.name + ' - ' + shop.name; save(); }
 function clearAll(){ if(!isAdmin()) return; if(confirm('Clear All?')){ localStorage.removeItem('barakaShop'); location.reload(); } }
-
-function buildReceiptText(s){
-  return `*${shop.name.toUpperCase()}*\n----------------------\nRECEIPT #${s.id}\nDate: ${s.date}\nServed by: ${s.op}\nCustomer: ${s.cust}\n----------------------\n${s.prod}\n${s.qty} ${s.unit} x Ksh ${s.price} = Ksh ${s.total.toLocaleString()}\n----------------------\nTOTAL: Ksh ${s.total.toLocaleString()}\nPayment: ${s.pay}\n----------------------\nThank you! Karibu Tena!`;
-}
-function showReceipt(s){
-  lastSale = s;
-  document.getElementById('receiptContent').innerHTML = `
-    <div style="text-align:center"><h3 style="margin:0">${shop.name.toUpperCase()}</h3>
-    <p>RECEIPT #${s.id}<br>Date: ${s.date}<br><b>Served by: ${s.op}</b><br>Customer: ${s.cust}</p></div>
-    <hr><p><b>${s.prod}</b><br>${s.qty} ${s.unit} x Ksh ${s.price} = <b>Ksh ${s.total.toLocaleString()}</b></p>
-    <hr><p><b>TOTAL: Ksh ${s.total.toLocaleString()}</b><br>Payment: ${s.pay}</p>
-    <hr><p style="text-align:center">Thank you! Karibu Tena!</p>`;
-  document.getElementById('receiptPhone').value = s.phone || '';
-  document.getElementById('receiptModal').style.display = 'flex';
-}
+function buildReceiptText(s){ return `*${shop.name.toUpperCase()}*\n----------------------\nRECEIPT #${s.id}\nDate: ${s.date}\nServed by: ${s.op}\nCustomer: ${s.cust}\n----------------------\n${s.prod}\n${s.qty} ${s.unit} x Ksh ${s.price} = Ksh ${s.total.toLocaleString()}\n----------------------\nTOTAL: Ksh ${s.total.toLocaleString()}\nPayment: ${s.pay}\n----------------------\nThank you! Karibu Tena!`; }
+function showReceipt(s){ lastSale = s; document.getElementById('receiptContent').innerHTML = `<div style="text-align:center"><h3 style="margin:0">${shop.name.toUpperCase()}</h3><p>RECEIPT #${s.id}<br>Date: ${s.date}<br><b>Served by: ${s.op}</b><br>Customer: ${s.cust}</p></div><hr><p><b>${s.prod}</b><br>${s.qty} ${s.unit} x Ksh ${s.price} = <b>Ksh ${s.total.toLocaleString()}</b></p><hr><p><b>TOTAL: Ksh ${s.total.toLocaleString()}</b><br>Payment: ${s.pay}</p><hr><p style="text-align:center">Thank you! Karibu Tena!</p>`; document.getElementById('receiptPhone').value = s.phone || ''; document.getElementById('receiptModal').style.display = 'flex'; }
 function closeReceipt(){ document.getElementById('receiptModal').style.display='none'; }
-function sendReceiptWhatsApp(){
-  if(!lastSale) return alert('No receipt');
-  let phone = document.getElementById('receiptPhone').value.trim();
-  if(!phone) return alert('Enter Customer WhatsApp');
-  let num = phone.replace(/\D/g,''); if(num.startsWith('0')) num='254'+num.slice(1);
-  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(buildReceiptText(lastSale)), '_blank');
-}
-function printReceipt(){
-  if(!lastSale) return alert('No receipt');
-  let s = lastSale;
-  let w = window.open('', '_blank', 'width=400,height=600');
-  w.document.write(`
-    <html><head><title>Receipt - ${shop.name}</title><style>body{font-family:monospace;padding:20px} h2{text-align:center} hr{border:1px dashed #000}</style></head>
-    <body>
-      <h2>${shop.name.toUpperCase()}</h2>
-      <p style="text-align:center">RECEIPT #${s.id}<br>Date: ${s.date}<br>Served by: ${s.op}<br>Customer: ${s.cust}</p>
-      <hr>
-      <p><b>${s.prod}</b><br>${s.qty} ${s.unit} x Ksh ${s.price} = <b>Ksh ${s.total.toLocaleString()}</b></p>
-      <hr>
-      <p><b>TOTAL: Ksh ${s.total.toLocaleString()}</b><br>Payment: ${s.pay}</p>
-      <hr>
-      <p style="text-align:center">Thank you! Karibu Tena!</p>
-      <button onclick="window.print()" style="width:100%;padding:12px;background:#6D28D9;color:white;border:0;border-radius:8px;font-weight:bold">🖨 PRINT NOW</button>
-    </body></html>
-  `);
-  w.document.close();
-  setTimeout(()=>{ w.print(); }, 500);
-}
+function sendReceiptWhatsApp(){ if(!lastSale) return alert('No receipt'); let phone = document.getElementById('receiptPhone').value.trim(); if(!phone) return alert('Enter Customer WhatsApp'); let num = phone.replace(/\D/g,''); if(num.startsWith('0')) num='254'+num.slice(1); window.open('https://wa.me/'+num+'?text='+encodeURIComponent(buildReceiptText(lastSale)), '_blank'); }
+function printReceipt(){ if(!lastSale) return alert('No receipt'); let s = lastSale; let w = window.open('', '_blank', 'width=400,height=600'); w.document.write(`<html><head><title>Receipt</title><style>body{font-family:monospace;padding:20px} h2{text-align:center} hr{border:1px dashed #000}</style></head><body><h2>${shop.name.toUpperCase()}</h2><p style="text-align:center">RECEIPT #${s.id}<br>Date: ${s.date}<br>Served by: ${s.op}<br>Customer: ${s.cust}</p><hr><p><b>${s.prod}</b><br>${s.qty} ${s.unit} x Ksh ${s.price} = <b>Ksh ${s.total.toLocaleString()}</b></p><hr><p><b>TOTAL: Ksh ${s.total.toLocaleString()}</b><br>Payment: ${s.pay}</p><hr><p style="text-align:center">Thank you! Karibu Tena!</p><button onclick="window.print()" style="width:100%;padding:12px;background:#6D28D9;color:white;border:0;border-radius:8px;font-weight:bold">🖨 PRINT NOW</button></body></html>`); w.document.close(); setTimeout(()=>{ w.print(); }, 500); }
 function resendReceipt(id){ let s = shop.sales.find(x=>x.id==id); if(s) showReceipt(s); }
-
 function getWeekStart(d){ let dt = new Date(d); let day = dt.getDay(); let diff = dt.getDate() - day + (day===0 ? -6 : 1); return new Date(dt.setDate(diff)).toISOString().slice(0,10); }
 function profitOf(list){ let g=0; list.forEach(x=>{ let c=x.buy; if(x.unit==='grams') c=x.buy/1000; g+=x.total-(c*x.qty); }); return g; }
-
-// ---------- RENDER - PRODUCTS LIST IN 3 PLACES ----------
-function buildProductRow(p, showEdit){
-  let val = p.qty * p.sell;
-  let isLow = p.qty <= p.low;
-  let actionBtns = '';
-  if(showEdit && isAdmin()){
-    actionBtns = `<button class="btn blue" style="width:auto;padding:6px 10px" onclick="editPrice(${p.id})">Edit Price</button> <button class="btn green" style="width:auto;padding:6px 10px" onclick="addStock(${p.id})">+ Stock</button> <button class="btn red" onclick="delProd(${p.id})">Delete</button>`;
-  } else if(showEdit && !isAdmin()){
-    actionBtns = `<span style="font-size:12px;color:#64748B">View Only</span>`;
-  } else {
-    actionBtns = isAdmin() ? `<button class="btn blue" style="width:auto;padding:6px 10px" onclick="editPrice(${p.id})">Edit Price</button>` : `<span style="font-size:12px">View Only</span>`;
-  }
+function buildProductRow(p){
+  let val = p.qty * p.sell; let isLow = p.qty <= p.low;
+  let actionBtns = isAdmin() ? `<button class="btn blue" style="width:auto;padding:6px 10px" onclick="editPrice(${p.id})">Edit Price - Bonyeza Kubadilisha Bei</button> <button class="btn green" style="width:auto;padding:6px 10px" onclick="addStock(${p.id})">+ Stock</button> <button class="btn red" onclick="delProd(${p.id})">Delete</button>` : `<span style="font-size:12px">View Only - Soma Tu</span>`;
   return `<tr><td><b>${p.name}</b><br><span class="badge cat">${p.cat}</span></td><td>${p.unit}<br><b>${p.qty}</b> ${isLow?'<span class="badge low">LOW!</span>':'<span class="badge ok">OK</span>'}</td><td>Buy: ${p.buy}<br>Sell: <b>${p.sell}</b></td><td>Ksh ${val.toLocaleString()}</td><td>${actionBtns}</td></tr>`;
 }
-
 function render(){
-  let admin = shop.users.find(x=>x.role==='admin');
-  if(admin){ adminPhoneDisplay.innerText = '***' + (admin.phone||'').slice(-4) + ' (hidden)'; adminPhone.value = admin.phone; }
-  if(currentUser) sellerName.innerText = currentUser.name;
-
-  let sp = sProd; let cur = sp.value;
-  sp.innerHTML = '<option value="">-- Select --</option>' + shop.products.map(p=>`<option value="${p.id}">${p.name} - Ksh ${p.sell} / ${p.unit} (Stock: ${p.qty})</option>`).join('');
-  sp.value = cur;
-
-  let stockSell = shop.products.reduce((s,p)=>s + p.qty*p.sell, 0);
-  let stockCost = shop.products.reduce((s,p)=>s + p.qty*p.buy, 0);
-  let totalSales = shop.sales.reduce((s,x)=>s + x.total, 0);
-  let totalItems = shop.sales.reduce((s,x)=>s + x.qty, 0);
-
-  let today = todayStr();
-  let todaySales = shop.sales.filter(x=>x.date===today);
-  let weekStart = getWeekStart(today);
-  let weekSales = shop.sales.filter(x=>x.date>=weekStart);
-  let monthSales = shop.sales.filter(x=>x.date.slice(0,7)===today.slice(0,7));
-
-  let tG = profitOf(todaySales), wG = profitOf(weekSales), mG = profitOf(monthSales);
-  let tE = shop.expenses.filter(x=>x.date===today).reduce((s,x)=>s+x.amt,0);
-  let wE = shop.expenses.filter(x=>x.date>=weekStart).reduce((s,x)=>s+x.amt,0);
-  let mE = shop.expenses.filter(x=>x.date.slice(0,7)===today.slice(0,7)).reduce((s,x)=>s+x.amt,0);
-
-  dStockVal.innerText = 'Ksh ' + stockSell.toLocaleString();
-  dStockCost.innerText = 'Ksh ' + stockCost.toLocaleString();
-  dSales.innerText = 'Ksh ' + totalSales.toLocaleString();
-  dItems.innerText = totalItems;
-  dTodayProfit.innerText = 'Ksh ' + (tG - tE).toLocaleString();
-  dTodaySales.innerText = 'Ksh ' + todaySales.reduce((s,x)=>s+x.total,0).toLocaleString();
-
-  let lows = shop.products.filter(p=>p.qty <= p.low);
-  dLow.innerText = lows.length;
-  dProd.innerText = shop.products.length;
-
-  rTodayGross.innerText = 'Ksh ' + tG.toLocaleString();
-  rTodayNet.innerText = 'Ksh ' + (tG - tE).toLocaleString();
-  rWeekGross.innerText = 'Ksh ' + wG.toLocaleString();
-  rWeekNet.innerText = 'Ksh ' + (wG - wE).toLocaleString();
-  rMonthGross.innerText = 'Ksh ' + mG.toLocaleString();
-  rMonthNet.innerText = 'Ksh ' + (mG - mE).toLocaleString();
-
-  lowAlert.innerHTML = lows.length ? `<div class="alertBox">⚠️ LOW STOCK: ${lows.map(p=>p.name+' ('+p.qty+' '+p.unit+')').join(', ')}</div>` : '';
-
-  let byProd = {};
-  shop.sales.forEach(s=>{ byProd[s.prod] = (byProd[s.prod]||0) + s.qty; });
-  let fast = Object.entries(byProd).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  fastList.innerHTML = fast.length ? fast.map((f,i)=>`<div class="rec">🏆 #${i+1} ${f[0]} - Sold ${f[1]}</div>`).join('') : 'No sales yet';
-
-  let profitBy = {};
-  shop.sales.forEach(s=>{ let c = s.buy * (s.unit==='grams'?0.001:1); profitBy[s.prod] = (profitBy[s.prod]||0) + (s.total - c*s.qty); });
-  let highP = Object.entries(profitBy).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  profitList.innerHTML = highP.length ? highP.map((f,i)=>`<div class="rec">💰 #${i+1} ${f[0]} - Profit Ksh ${Math.round(f[1]).toLocaleString()}</div>`).join('') : 'No sales yet';
-
-  // 1. Products - Stock Page
-  let q = (searchProd.value||'').toLowerCase();
-  let catF = filterCat.value;
-  let filtered = shop.products.filter(p=>{ if(catF !== 'All' && p.cat !== catF) return false; if(q && !p.name.toLowerCase().includes(q)) return false; return true; });
-  prodTable.innerHTML = filtered.map(p=>buildProductRow(p, true)).join('') || '<tr><td colspan="5">No products - Click RESET to restore 25 products</td></tr>';
-
-  // 2. Products - Dashboard (Admin + Operator)
-  let qD = (document.getElementById('searchProdDash').value||'').toLowerCase();
-  let catD = document.getElementById('filterCatDash').value;
-  let filteredDash = shop.products.filter(p=>{ if(catD !== 'All' && p.cat !== catD) return false; if(qD && !p.name.toLowerCase().includes(qD)) return false; return true; });
-  document.getElementById('prodTableDash').innerHTML = filteredDash.map(p=>buildProductRow(p, true)).join('') || '<tr><td colspan="5">No products</td></tr>';
-
-  // 3. Products - Admin Side
-  let qA = (document.getElementById('searchProdAdmin').value||'').toLowerCase();
-  let catA = document.getElementById('filterCatAdmin').value;
-  let filteredAdmin = shop.products.filter(p=>{ if(catA !== 'All' && p.cat !== catA) return false; if(qA && !p.name.toLowerCase().includes(qA)) return false; return true; });
-  document.getElementById('prodTableAdmin').innerHTML = filteredAdmin.map(p=>buildProductRow(p, true)).join('') || '<tr><td colspan="5">No products</td></tr>';
-
-  let sq = (searchSale.value||'').toLowerCase();
-  saleTable.innerHTML = shop.sales.filter(s=>(s.prod+s.pay+(s.op||'')).toLowerCase().includes(sq)).slice().reverse().map(s=>`
-    <tr><td>${s.date}</td><td><b>${s.prod}</b><br>${s.qty} ${s.unit}</td><td><b>Ksh ${s.total.toLocaleString()}</b><br>${s.pay}</td><td><b>${s.op||'-'}</b><br>${s.cust||''}</td><td><button class="btn blue" style="width:auto;padding:6px 10px" onclick="resendReceipt(${s.id})">🧾 Receipt</button> <button class="btn red" onclick="delItem('sales',${s.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="5">No sales</td></tr>';
-
-  expTable.innerHTML = shop.expenses.slice().reverse().map(e=>`<tr><td>${e.date}</td><td>${e.name}</td><td>Ksh ${e.amt.toLocaleString()}</td><td><button class="btn red" onclick="delItem('expenses',${e.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">No expenses</td></tr>';
-  totalExp.innerText = 'Ksh ' + shop.expenses.reduce((s,x)=>s+x.amt,0).toLocaleString();
-
-  totalDebtor.innerText = 'Ksh ' + shop.debts.filter(d=>d.type==='debtor'&&d.status==='Unpaid').reduce((s,x)=>s+x.amt,0).toLocaleString();
-  totalCreditor.innerText = 'Ksh ' + shop.debts.filter(d=>d.type==='creditor'&&d.status==='Unpaid').reduce((s,x)=>s+x.amt,0).toLocaleString();
-  debtTable.innerHTML = shop.debts.slice().reverse().map(d=>`<tr><td><span class="badge">${d.type}</span><br><b>${d.name}</b><br>${d.note||''}</td><td>Ksh ${d.amt.toLocaleString()}<br>${d.date}</td><td>${d.status}</td><td><button class="btn green" style="width:auto;padding:6px 10px" onclick="payDebt(${d.id})">${d.status==='Paid'?'Mark Unpaid':'Mark Paid'}</button> <button class="btn red" onclick="delItem('debts',${d.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">No debts</td></tr>';
-
-  opList.innerHTML = shop.users.filter(u=>u.role==='operator').map(u=>`
-    <p style="background:#F5F3FF;padding:10px;border-radius:8px"><b>${u.name}</b><br>Contact: **** (Hidden)<br>Password: ${u.pass} <button class="btn red" onclick="delOperator('${u.phone}')">Remove</button></p>`).join('') || 'No operators';
-  shopName.value = shop.name;
-
-  let rd = repDate.value || today;
-  let dSales = shop.sales.filter(x=>x.date===rd);
-  let dExp = shop.expenses.filter(x=>x.date===rd);
-  let dGross = profitOf(dSales);
-  let dExpT = dExp.reduce((s,x)=>s+x.amt,0);
-  reportBox.innerHTML = `<h3>Report ${rd}</h3><p>Sales: <b>Ksh ${dSales.reduce((s,x)=>s+x.total,0).toLocaleString()}</b></p><p>Gross: Ksh ${dGross.toLocaleString()} | Expenses: Ksh ${dExpT.toLocaleString()} | Net: <b style="color:#16A34A">Ksh ${(dGross-dExpT).toLocaleString()}</b></p>`;
-
-  applyLang();
+  try{
+    let admin = shop.users.find(x=>x.role==='admin');
+    if(admin){ adminPhoneDisplay.innerText = '***' + (admin.phone||'').slice(-4); adminPhone.value = admin.phone; }
+    if(currentUser) sellerName.innerText = currentUser.name;
+    let sp = sProd; let cur = sp.value;
+    sp.innerHTML = '<option value="">-- Select --</option>' + shop.products.map(p=>`<option value="${p.id}">${p.name} - Ksh ${p.sell} / ${p.unit} (Stock: ${p.qty})</option>`).join('');
+    sp.value = cur;
+    let stockSell = shop.products.reduce((s,p)=>s + p.qty*p.sell, 0);
+    let stockCost = shop.products.reduce((s,p)=>s + p.qty*p.buy, 0);
+    let totalSales = shop.sales.reduce((s,x)=>s + x.total, 0);
+    let totalItems = shop.sales.reduce((s,x)=>s + x.qty, 0);
+    let today = todayStr();
+    let todaySales = shop.sales.filter(x=>x.date===today);
+    let weekStart = getWeekStart(today);
+    let weekSales = shop.sales.filter(x=>x.date>=weekStart);
+    let monthSales = shop.sales.filter(x=>x.date.slice(0,7)===today.slice(0,7));
+    let tG = profitOf(todaySales), wG = profitOf(weekSales), mG = profitOf(monthSales);
+    let tE = shop.expenses.filter(x=>x.date===today).reduce((s,x)=>s+x.amt,0);
+    let wE = shop.expenses.filter(x=>x.date>=weekStart).reduce((s,x)=>s+x.amt,0);
+    let mE = shop.expenses.filter(x=>x.date.slice(0,7)===today.slice(0,7)).reduce((s,x)=>s+x.amt,0);
+    dStockVal.innerText = 'Ksh ' + stockSell.toLocaleString();
+    dStockCost.innerText = 'Ksh ' + stockCost.toLocaleString();
+    dSales.innerText = 'Ksh ' + totalSales.toLocaleString();
+    dItems.innerText = totalItems;
+    dTodayProfit.innerText = 'Ksh ' + (tG - tE).toLocaleString();
+    dTodaySales.innerText = 'Ksh ' + todaySales.reduce((s,x)=>s+x.total,0).toLocaleString();
+    let lows = shop.products.filter(p=>p.qty <= p.low);
+    dLow.innerText = lows.length;
+    dProd.innerText = shop.products.length;
+    document.getElementById('prodCountDash').innerText = shop.products.length;
+    rTodayGross.innerText = 'Ksh ' + tG.toLocaleString();
+    rTodayNet.innerText = 'Ksh ' + (tG - tE).toLocaleString();
+    rWeekGross.innerText = 'Ksh ' + wG.toLocaleString();
+    rWeekNet.innerText = 'Ksh ' + (wG - wE).toLocaleString();
+    rMonthGross.innerText = 'Ksh ' + mG.toLocaleString();
+    rMonthNet.innerText = 'Ksh ' + (mG - mE).toLocaleString();
+    lowAlert.innerHTML = lows.length ? `<div class="alertBox">⚠️ LOW STOCK: ${lows.map(p=>p.name+' ('+p.qty+' '+p.unit+')').join(', ')}</div>` : '';
+    let byProd = {}; shop.sales.forEach(s=>{ byProd[s.prod] = (byProd[s.prod]||0) + s.qty; });
+    let fast = Object.entries(byProd).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    fastList.innerHTML = fast.length ? fast.map((f,i)=>`<div class="rec">🏆 #${i+1} ${f[0]} - Sold ${f[1]}</div>`).join('') : 'No sales yet';
+    let profitBy = {}; shop.sales.forEach(s=>{ let c = s.buy * (s.unit==='grams'?0.001:1); profitBy[s.prod] = (profitBy[s.prod]||0) + (s.total - c*s.qty); });
+    let highP = Object.entries(profitBy).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    profitList.innerHTML = highP.length ? highP.map((f,i)=>`<div class="rec">💰 #${i+1} ${f[0]} - Profit Ksh ${Math.round(f[1]).toLocaleString()}</div>`).join('') : 'No sales yet';
+    let q = (searchProd.value||'').toLowerCase(); let catF = filterCat.value;
+    let filtered = shop.products.filter(p=>{ if(catF !== 'All' && p.cat !== catF) return false; if(q && !p.name.toLowerCase().includes(q)) return false; return true; });
+    prodTable.innerHTML = filtered.map(p=>buildProductRow(p)).join('') || '<tr><td colspan="5">No products - Click RESTORE</td></tr>';
+    let qD = (document.getElementById('searchProdDash').value||'').toLowerCase(); let catD = document.getElementById('filterCatDash').value;
+    let filteredDash = shop.products.filter(p=>{ if(catD !== 'All' && p.cat !== catD) return false; if(qD && !p.name.toLowerCase().includes(qD)) return false; return true; });
+    document.getElementById('prodTableDash').innerHTML = filteredDash.map(p=>buildProductRow(p)).join('') || '<tr><td colspan="5">No products - Click RESTORE</td></tr>';
+    let qA = (document.getElementById('searchProdAdmin').value||'').toLowerCase(); let catA = document.getElementById('filterCatAdmin').value;
+    let filteredAdmin = shop.products.filter(p=>{ if(catA !== 'All' && p.cat !== catA) return false; if(qA && !p.name.toLowerCase().includes(qA)) return false; return true; });
+    document.getElementById('prodTableAdmin').innerHTML = filteredAdmin.map(p=>buildProductRow(p)).join('') || '<tr><td colspan="5">No products</td></tr>';
+    let sq = (searchSale.value||'').toLowerCase();
+    saleTable.innerHTML = shop.sales.filter(s=>(s.prod+s.pay+(s.op||'')).toLowerCase().includes(sq)).slice().reverse().map(s=>`<tr><td>${s.date}</td><td><b>${s.prod}</b><br>${s.qty} ${s.unit}</td><td><b>Ksh ${s.total.toLocaleString()}</b><br>${s.pay}</td><td><b>${s.op||'-'}</b><br>${s.cust||''}</td><td><button class="btn blue" style="width:auto;padding:6px 10px" onclick="resendReceipt(${s.id})">🧾 Receipt</button> <button class="btn red" onclick="delItem('sales',${s.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="5">No sales</td></tr>';
+    expTable.innerHTML = shop.expenses.slice().reverse().map(e=>`<tr><td>${e.date}</td><td>${e.name}</td><td>Ksh ${e.amt.toLocaleString()}</td><td><button class="btn red" onclick="delItem('expenses',${e.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">No expenses</td></tr>';
+    totalExp.innerText = 'Ksh ' + shop.expenses.reduce((s,x)=>s+x.amt,0).toLocaleString();
+    totalDebtor.innerText = 'Ksh ' + shop.debts.filter(d=>d.type==='debtor'&&d.status==='Unpaid').reduce((s,x)=>s+x.amt,0).toLocaleString();
+    totalCreditor.innerText = 'Ksh ' + shop.debts.filter(d=>d.type==='creditor'&&d.status==='Unpaid').reduce((s,x)=>s+x.amt,0).toLocaleString();
+    debtTable.innerHTML = shop.debts.slice().reverse().map(d=>`<tr><td><span class="badge">${d.type}</span><br><b>${d.name}</b><br>${d.note||''}</td><td>Ksh ${d.amt.toLocaleString()}<br>${d.date}</td><td>${d.status}</td><td><button class="btn green" style="width:auto;padding:6px 10px" onclick="payDebt(${d.id})">${d.status==='Paid'?'Mark Unpaid':'Mark Paid'}</button> <button class="btn red" onclick="delItem('debts',${d.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">No debts</td></tr>';
+    opList.innerHTML = shop.users.filter(u=>u.role==='operator').map(u=>`<p style="background:#F5F3FF;padding:10px;border-radius:8px"><b>${u.name}</b><br>Contact: **** (Hidden)<br>Password: ${u.pass} <button class="btn red" onclick="delOperator('${u.phone}')">Remove</button></p>`).join('') || 'No operators';
+    shopName.value = shop.name;
+    let rd = repDate.value || today; let dSales = shop.sales.filter(x=>x.date===rd); let dExp = shop.expenses.filter(x=>x.date===rd); let dGross = profitOf(dSales); let dExpT = dExp.reduce((s,x)=>s+x.amt,0);
+    reportBox.innerHTML = `<h3>Report ${rd}</h3><p>Sales: <b>Ksh ${dSales.reduce((s,x)=>s+x.total,0).toLocaleString()}</b></p><p>Gross: Ksh ${dGross.toLocaleString()} | Expenses: Ksh ${dExpT.toLocaleString()} | Net: <b style="color:#16A34A">Ksh ${(dGross-dExpT).toLocaleString()}</b></p>`;
+    applyLang();
+  }catch(e){ console.log('Render error:', e); }
 }
-
 applyLang();
 render();
 </script>

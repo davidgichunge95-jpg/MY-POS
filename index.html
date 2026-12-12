@@ -8,19 +8,18 @@
   :root{ --purple:#6D28D9; --dark:#4C1D95; --blue:#2563EB; --green:#16A34A; --orange:#F59E0B; --red:#EF4444; }
   *{ box-sizing:border-box; }
   body{ font-family:Arial,sans-serif; margin:0; background:var(--purple); color:#2E1065; }
-
-  .top{ background:var(--dark); color:white; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:20; }
+  .top{ background:var(--dark); color:white; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:50; }
   .top h1{ margin:0; font-size:22px; } .top h1 span{ color:#A7F3D0; }
   .top button{ border:0; padding:9px 12px; border-radius:20px; font-weight:bold; cursor:pointer; background:white; color:var(--purple); }
-
   .wrap{ max-width:1150px; margin:15px auto; padding:0 12px; }
 
-  /* Navigation Bar */
-  .navBar{ display:flex; gap:8px; flex-wrap:wrap; background:white; padding:10px; border-radius:14px; margin-bottom:12px; }
-  .navBar button{ border:0; padding:10px 14px; border-radius:20px; background:#EDE9FE; color:var(--purple); font-weight:bold; cursor:pointer; }
-  .navBar button.active{ background:var(--purple); color:white; }
-  .navBar button.homeBtn{ background:var(--green); color:white; }
-  .navBar button.adminBtn{ background:var(--blue); color:white; }
+  /* NAV - IKO JUU KILA WAKATI */
+  #mainNav{ display:flex; gap:8px; flex-wrap:wrap; background:white; padding:10px; border-radius:14px; margin-bottom:12px; position:sticky; top:62px; z-index:40; box-shadow:0 4px 12px rgba(0,0,0,.2); border:2px solid var(--purple); }
+  #mainNav button{ border:0; padding:10px 14px; border-radius:20px; background:#EDE9FE; color:var(--purple); font-weight:bold; cursor:pointer; }
+  #mainNav button.active{ background:var(--purple); color:white; }
+  #mainNav button.homeBtn{ background:var(--green); color:white; }
+  #mainNav button.adminBtn{ background:var(--blue); color:white; }
+  #mainNav button.backBtn{ background:#64748B; color:white; }
 
   .cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
   .card{ background:white; padding:14px; border-radius:14px; border-top:4px solid var(--purple); }
@@ -28,92 +27,57 @@
   .grid{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; align-items:start; }
   section{ background:white; padding:18px; border-radius:14px; margin-bottom:12px; }
   section h2{ color:var(--purple); margin-top:0; }
-
   input, select{ width:100%; padding:11px; margin:6px 0; border:2px solid #DDD6FE; border-radius:8px; }
-
-  .passWrap{ position:relative; }
-  .passWrap input{ padding-right:45px; }
+  .passWrap{ position:relative; } .passWrap input{ padding-right:45px; }
   .eye{ position:absolute; right:8px; top:50%; transform:translateY(-50%); width:38px !important; height:38px !important; padding:0 !important; background:transparent !important; color:var(--purple) !important; border:0; cursor:pointer; font-size:18px; }
-
   button.btn{ background:var(--purple); color:white; border:0; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer; width:100%; }
   button.green{ background:var(--green); } button.blue{ background:var(--blue); } button.orange{ background:var(--orange); }
   button.red{ background:var(--red); padding:6px 10px; width:auto; font-size:12px; border:0; border-radius:6px; color:white; cursor:pointer; }
-
+  button.backSmall{ background:#64748B; color:white; border:0; padding:10px 16px; border-radius:20px; font-weight:bold; cursor:pointer; margin-bottom:12px; }
   table{ width:100%; border-collapse:collapse; font-size:13px; }
   th{ background:#EDE9FE; color:var(--purple); padding:9px; text-align:left; }
   td{ padding:9px; border-bottom:1px solid #EDE9FE; vertical-align:top; }
-
   .badge{ padding:3px 9px; border-radius:20px; font-size:11px; font-weight:bold; display:inline-block; }
   .low{ background:#FEE2E2; color:#991B1B; } .ok{ background:#DCFCE7; color:#166534; } .cat{ background:#DBEAFE; color:var(--blue); }
   .flex{ display:flex; gap:8px; } .flex > *{ flex:1; } .hidden{ display:none; }
   .alertBox{ background:#FEE2E2; border:2px solid var(--red); padding:12px; border-radius:10px; margin-bottom:12px; color:#991B1B; }
   .rec{ background:#F0FDF4; border:1px solid var(--green); padding:10px; border-radius:10px; margin:6px 0; }
-
   .totalBox{ background:#F5F3FF; border:2px solid var(--purple); padding:14px; border-radius:10px; margin:10px 0; text-align:center; }
   .totalBox b{ font-size:24px; color:var(--purple); }
-
   #toast{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--green); color:white; padding:14px 24px; border-radius:30px; font-weight:bold; display:none; z-index:999; box-shadow:0 4px 12px rgba(0,0,0,.3); }
-
   #login{ position:fixed; inset:0; background:var(--dark); display:flex; align-items:center; justify-content:center; z-index:100; padding:15px; }
   .loginBox{ background:white; width:100%; max-width:430px; padding:28px; border-radius:16px; text-align:center; }
   .loginBox h1{ color:var(--purple); }
   .loginBox .loginBtn{ background:var(--purple); color:white; border:0; padding:13px; border-radius:10px; font-weight:bold; width:100%; cursor:pointer; }
-
   .modal{ position:fixed; inset:0; background:rgba(76,29,149,.7); display:none; align-items:center; justify-content:center; z-index:200; padding:15px; }
   .modalBox{ background:white; width:100%; max-width:430px; padding:20px; border-radius:14px; max-height:90vh; overflow:auto; }
   .receipt{ border:2px dashed var(--purple); padding:15px; border-radius:10px; background:white; font-family:monospace; font-size:14px; }
-
-  @media(max-width:700px){ .cards{ grid-template-columns:1fr 1fr; } .grid{ grid-template-columns:1fr; } }
+  @media(max-width:700px){ .cards{ grid-template-columns:1fr 1fr; } .grid{ grid-template-columns:1fr; } #mainNav{ top:78px; } }
 </style>
 </head>
 <body>
 
 <div id="toast">✅ SAVED!</div>
 
-<!-- ============ LOGIN ============ -->
+<!-- LOGIN -->
 <div id="login">
   <div class="loginBox">
     <h1>💜 BARAKA SHOP</h1>
-    <div style="text-align:right">
-      <button onclick="toggleLang()" id="loginLangBtn" style="width:auto;background:#EDE9FE;color:#6D28D9;border:0;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer">🌐 SW - Kiswahili</button>
-    </div>
+    <div style="text-align:right"><button onclick="toggleLang()" id="loginLangBtn" style="width:auto;background:#EDE9FE;color:#6D28D9;border:0;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer">🌐 SW - Kiswahili</button></div>
     <p id="loginHint">SHOP ADMIN LOGIN - Password Only</p>
-
-    <select id="loginRole" onchange="updateLoginHint()">
-      <option value="admin">SHOP ADMIN</option>
-      <option value="operator">OPERATOR</option>
-    </select>
-
-    <!-- Contact ya Operator -->
-    <div id="userField" style="display:none">
-      <input id="loginUser" placeholder="Operator Contact e.g. 0712345678">
-    </div>
-
-    <div class="passWrap">
-      <input id="loginPass" type="password" placeholder="Password - 1234">
-      <button class="eye" onclick="toggleEye('loginPass', this)">👁️</button>
-    </div>
-
+    <select id="loginRole" onchange="updateLoginHint()"><option value="admin">SHOP ADMIN</option><option value="operator">OPERATOR</option></select>
+    <div id="userField" style="display:none"><input id="loginUser" placeholder="Operator Contact e.g. 0712345678"></div>
+    <div class="passWrap"><input id="loginPass" type="password" placeholder="Password - 1234"><button class="eye" onclick="toggleEye('loginPass', this)">👁️</button></div>
     <button class="loginBtn" onclick="doLogin()">LOGIN</button>
-
-    <!-- RESET BUTTON - INAFUTA DATA ZA ZAMANI -->
-    <button onclick="hardReset()" style="background:#F59E0B;color:white;border:0;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer">
-      🔄 RESET - Password Imekataa? Bonyeza Hapa
-    </button>
-
-    <div id="forgotArea">
-      <p><a href="#" onclick="forgotPass(event)">Forgot Password? Reset with Phone Number</a></p>
-    </div>
-    <div id="operatorHelp" style="display:none">
-      <p style="font-size:13px;color:#64748B">Forgot Password? Contact Shop Admin.</p>
-    </div>
-
+    <button onclick="hardReset()" style="background:#F59E0B;color:white;border:0;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer">🔄 RESET - Password Imekataa? Bonyeza Hapa</button>
+    <div id="forgotArea"><p><a href="#" onclick="forgotPass(event)">Forgot Password? Reset with Phone Number</a></p></div>
+    <div id="operatorHelp" style="display:none"><p style="font-size:13px;color:#64748B">Forgot Password? Contact Shop Admin.</p></div>
     <p id="loginErr" style="color:red;display:none">Wrong password!</p>
     <p style="font-size:12px;color:#64748B" id="loginHelp">Admin: Password 1234 tu<br>Operator: Contact 0712345678 / Password 1234</p>
   </div>
 </div>
 
-<!-- ============ HEADER ============ -->
+<!-- HEADER -->
 <div class="top">
   <h1>💜 BARAKA <span>SHOP</span></h1>
   <div>
@@ -125,29 +89,31 @@
 </div>
 
 <div class="wrap">
-  <!-- Navigation Bar -->
-  <div class="navBar" id="mainNav">
+  <!-- NAVIGATION - INAONEKANA KILA WAKATI -->
+  <div id="mainNav">
+    <button class="backBtn" onclick="goBack()">← Back</button>
     <button class="homeBtn" onclick="show('dash', this)">🏠 Home</button>
-    <button class="active" onclick="show('dash',this)">📊 Dashboard</button>
-    <button onclick="show('sales',this)">🛒 Sales / POS</button>
-    <button onclick="show('stock',this)">📦 Stock - Products List</button>
-    <button onclick="show('exp',this)">💸 Expenses</button>
-    <button onclick="show('debt',this)">📒 Debts</button>
-    <button onclick="show('reports',this)">📈 Reports</button>
-    <button class="adminBtn" onclick="show('admin',this)" id="adminTab">⚙️ Admin Panel</button>
-    <button onclick="switchToOperator()" style="background:#F59E0B;color:white">👤 Switch to Operator View</button>
+    <button class="active" onclick="show('dash',this)" data-page="dash">📊 Dashboard</button>
+    <button onclick="show('sales',this)" data-page="sales">🛒 Sales / POS</button>
+    <button onclick="show('stock',this)" data-page="stock">📦 Stock - Products List</button>
+    <button onclick="show('exp',this)" data-page="exp">💸 Expenses</button>
+    <button onclick="show('debt',this)" data-page="debt">📒 Debts</button>
+    <button onclick="show('reports',this)" data-page="reports">📈 Reports</button>
+    <button class="adminBtn" onclick="show('admin',this)" id="adminTab" data-page="admin">⚙️ Admin Panel</button>
+    <button onclick="switchToOperator()" style="background:#F59E0B;color:white">👤 Switch to Operator</button>
   </div>
 
   <div id="lowAlert"></div>
 
-  <!-- DASHBOARD -->
-  <div id="dash">
+  <!-- ============ DASHBOARD - PRODUCTS LIST HAPA PIA ============ -->
+  <div class="page" id="dash">
     <div class="cards">
       <div class="card"><h3>TOTAL SELLING PRICE OF SHOP</h3><b id="dStockVal">Ksh 0</b><p>Cost: <span id="dStockCost">Ksh 0</span></p></div>
       <div class="card"><h3>TOTAL SALES VALUE</h3><b id="dSales">Ksh 0</b><p>Items: <span id="dItems">0</span></p></div>
       <div class="card"><h3>TODAY NET PROFIT</h3><b id="dTodayProfit" style="color:#16A34A">Ksh 0</b><p>Today Sales: <span id="dTodaySales">Ksh 0</span></p></div>
       <div class="card"><h3>LOW STOCK</h3><b id="dLow" style="color:#DC2626">0</b><p>Products: <span id="dProd">0</span></p></div>
     </div>
+
     <div class="grid">
       <section>
         <h2>Daily / Weekly / Monthly</h2>
@@ -155,7 +121,7 @@
         <p>Week Gross: <b id="rWeekGross">Ksh 0</b> | Net: <b id="rWeekNet" style="color:#16A34A">Ksh 0</b></p>
         <p>Month Gross: <b id="rMonthGross">Ksh 0</b> | Net: <b id="rMonthNet" style="color:#16A34A">Ksh 0</b></p>
         <hr>
-        <h3>💾 Backup - Google Drive / Email</h3>
+        <h3>💾 Backup</h3>
         <div class="flex">
           <button class="btn green" onclick="exportBackup()">⬇ Export Backup</button>
           <button class="btn blue" onclick="backupEmail()">📧 Send via Email</button>
@@ -170,10 +136,31 @@
         <h3>High Profit</h3><div id="profitList"></div>
       </section>
     </div>
+
+    <!-- ===== PRODUCTS LIST KWENYE DASHBOARD - ADMIN NA OPERATOR WANAONA ===== -->
+    <section>
+      <h2>📦 Products List - All Products in Shop (25 Products)</h2>
+      <p style="font-size:13px;color:#64748B">Admin na Operator wote wanaona hapa. Admin anaweza kubadilisha bei. Operator anaona tu.</p>
+      <div class="flex">
+        <select id="filterCatDash" onchange="render()">
+          <option value="All">All Categories</option>
+          <option value="Groceries">Groceries</option>
+          <option value="Foodstuffs">Foodstuffs</option>
+          <option value="Utensils">Utensils</option>
+          <option value="Snacks">Snacks</option>
+          <option value="Others">Others</option>
+        </select>
+        <input id="searchProdDash" oninput="render()" placeholder="Search product here...">
+      </div>
+      <div style="overflow-x:auto">
+        <table><thead><tr><th>Product / Category</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action</th></tr></thead><tbody id="prodTableDash"></tbody></table>
+      </div>
+    </section>
   </div>
 
   <!-- SALES -->
-  <div id="sales" class="hidden">
+  <div class="page hidden" id="sales">
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
       <section>
         <h2>Enter Sale - POS</h2>
@@ -193,162 +180,85 @@
           </select>
         </div>
         <input id="sPrice" type="number" placeholder="Selling Price" oninput="updateTotal()">
-        <label>Date</label>
-        <input id="sDate" type="date">
-        <select id="sPay">
-          <option value="Cash">Cash</option>
-          <option value="Mpesa">M-Pesa</option>
-          <option value="Debt">On Debt</option>
-        </select>
+        <label>Date</label><input id="sDate" type="date">
+        <select id="sPay"><option value="Cash">Cash</option><option value="Mpesa">M-Pesa</option><option value="Debt">On Debt</option></select>
         <input id="sCust" placeholder="Customer Name">
         <input id="sPhone" placeholder="Customer WhatsApp e.g. 071...">
         <label><input type="checkbox" id="needReceipt" checked style="width:auto"> Customer Needs Receipt?</label>
-
-        <!-- TOTAL PRICE CHINI -->
-        <div class="totalBox">
-          TOTAL PRICE<br>
-          <b id="liveTotal">Ksh 0</b><br>
-          <span id="liveDetail" style="font-size:13px;color:#64748B">Select product and qty</span>
-        </div>
-
+        <div class="totalBox">TOTAL PRICE<br><b id="liveTotal">Ksh 0</b><br><span id="liveDetail" style="font-size:13px;color:#64748B">Select product and qty</span></div>
         <button class="btn green" onclick="addSale()">✅ Record Sale + Show Receipt</button>
       </section>
       <section>
         <h2>Sales List</h2>
         <input id="searchSale" oninput="render()" placeholder="Search...">
-        <div style="overflow-x:auto">
-          <table><thead><tr><th>Date</th><th>Product / Qty</th><th>Total</th><th>Sold By</th><th>Receipt</th></tr></thead><tbody id="saleTable"></tbody></table>
-        </div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Product / Qty</th><th>Total</th><th>Sold By</th><th>Receipt</th></tr></thead><tbody id="saleTable"></tbody></table></div>
       </section>
     </div>
   </div>
 
   <!-- STOCK -->
-  <div id="stock" class="hidden">
+  <div class="page hidden" id="stock">
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
       <section>
         <h2>Add Product - ADMIN</h2>
         <p style="font-size:13px;color:#64748B">Admin can change prices. Operator can see list but cannot change price.</p>
         <input id="pName" placeholder="Product Name *">
-        <select id="pCat">
-          <option value="Groceries">Groceries</option>
-          <option value="Foodstuffs">Foodstuffs</option>
-          <option value="Utensils">Utensils</option>
-          <option value="Snacks">Snacks</option>
-          <option value="Others">Others</option>
-        </select>
-        <select id="pUnit">
-          <option value="kg">Kilograms (kg)</option>
-          <option value="grams">Grams (g)</option>
-          <option value="pieces">Pieces</option>
-          <option value="bags">Bags</option>
-          <option value="boxes">Boxes</option>
-          <option value="packets">Packets</option>
-          <option value="bundles">Bundles</option>
-        </select>
-        <div class="flex">
-          <input id="pBuy" type="number" placeholder="Buying Price *">
-          <input id="pSell" type="number" placeholder="Selling Price *">
-        </div>
-        <div class="flex">
-          <input id="pQty" type="number" step="0.01" placeholder="Stock Qty">
-          <input id="pLow" type="number" placeholder="Low Alert At">
-        </div>
+        <select id="pCat"><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select>
+        <select id="pUnit"><option value="kg">Kilograms (kg)</option><option value="grams">Grams (g)</option><option value="pieces">Pieces</option><option value="bags">Bags</option><option value="boxes">Boxes</option><option value="packets">Packets</option><option value="bundles">Bundles</option></select>
+        <div class="flex"><input id="pBuy" type="number" placeholder="Buying Price *"><input id="pSell" type="number" placeholder="Selling Price *"></div>
+        <div class="flex"><input id="pQty" type="number" step="0.01" placeholder="Stock Qty"><input id="pLow" type="number" placeholder="Low Alert At"></div>
         <button class="btn" onclick="addProduct()">Add Product</button>
       </section>
       <section>
         <h2>All Products - Admin & Operator Can See</h2>
-        <select id="filterCat" onchange="render()">
-          <option value="All">All Categories</option>
-          <option value="Groceries">Groceries</option>
-          <option value="Foodstuffs">Foodstuffs</option>
-          <option value="Utensils">Utensils</option>
-          <option value="Snacks">Snacks</option>
-          <option value="Others">Others</option>
-        </select>
+        <select id="filterCat" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select>
         <input id="searchProd" oninput="render()" placeholder="Search...">
-        <div style="overflow-x:auto">
-          <table><thead><tr><th>Product / Cat</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Value</th><th>Action</th></tr></thead><tbody id="prodTable"></tbody></table>
-        </div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Product / Cat</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Value</th><th>Action</th></tr></thead><tbody id="prodTable"></tbody></table></div>
       </section>
     </div>
   </div>
 
   <!-- EXPENSES -->
-  <div id="exp" class="hidden">
+  <div class="page hidden" id="exp">
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
-      <section>
-        <h2>Add Expense</h2>
-        <input id="eName" placeholder="Expense e.g. Transport, Rent">
-        <input id="eAmt" type="number" placeholder="Amount Ksh">
-        <input id="eDate" type="date">
-        <button class="btn orange" onclick="addExpense()">Add Expense</button>
-      </section>
-      <section>
-        <h2>Expenses</h2>
-        <div style="overflow-x:auto">
-          <table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expTable"></tbody></table>
-        </div>
-        <p>Total: <b id="totalExp">Ksh 0</b></p>
-      </section>
+      <section><h2>Add Expense</h2><input id="eName" placeholder="Expense e.g. Transport, Rent"><input id="eAmt" type="number" placeholder="Amount Ksh"><input id="eDate" type="date"><button class="btn orange" onclick="addExpense()">Add Expense</button></section>
+      <section><h2>Expenses</h2><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expTable"></tbody></table></div><p>Total: <b id="totalExp">Ksh 0</b></p></section>
     </div>
   </div>
 
   <!-- DEBTS -->
-  <div id="debt" class="hidden">
+  <div class="page hidden" id="debt">
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
-      <section>
-        <h2>Add Debt</h2>
-        <select id="dType">
-          <option value="debtor">Debtor - Customer Owes Me</option>
-          <option value="creditor">Creditor - I Owe Supplier</option>
-        </select>
-        <input id="dName" placeholder="Name">
-        <input id="dAmt" type="number" placeholder="Amount Ksh">
-        <input id="dDate" type="date">
-        <input id="dNote" placeholder="Note">
-        <button class="btn blue" onclick="addDebt()">Add Debt</button>
-      </section>
-      <section>
-        <h2>Debts</h2>
-        <p>Debtors: <b id="totalDebtor" style="color:#16A34A">Ksh 0</b> | Creditors: <b id="totalCreditor" style="color:#DC2626">Ksh 0</b></p>
-        <div style="overflow-x:auto">
-          <table><thead><tr><th>Type / Name</th><th>Amount / Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="debtTable"></tbody></table>
-        </div>
-      </section>
+      <section><h2>Add Debt</h2><select id="dType"><option value="debtor">Debtor - Customer Owes Me</option><option value="creditor">Creditor - I Owe Supplier</option></select><input id="dName" placeholder="Name"><input id="dAmt" type="number" placeholder="Amount Ksh"><input id="dDate" type="date"><input id="dNote" placeholder="Note"><button class="btn blue" onclick="addDebt()">Add Debt</button></section>
+      <section><h2>Debts</h2><p>Debtors: <b id="totalDebtor" style="color:#16A34A">Ksh 0</b> | Creditors: <b id="totalCreditor" style="color:#DC2626">Ksh 0</b></p><div style="overflow-x:auto"><table><thead><tr><th>Type / Name</th><th>Amount / Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="debtTable"></tbody></table></div></section>
     </div>
   </div>
 
   <!-- REPORTS -->
-  <div id="reports" class="hidden">
-    <section>
-      <h2>Reports</h2>
-      <input id="repDate" type="date" onchange="render()">
-      <div id="reportBox" style="background:#F5F3FF;padding:15px;border-radius:10px"></div>
-    </section>
+  <div class="page hidden" id="reports">
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
+    <section><h2>Reports</h2><input id="repDate" type="date" onchange="render()"><div id="reportBox" style="background:#F5F3FF;padding:15px;border-radius:10px"></div></section>
   </div>
 
-  <!-- ADMIN -->
-  <div id="admin" class="hidden">
+  <!-- ============ ADMIN - PRODUCTS LIST HAPA PIA ============ -->
+  <div class="page hidden" id="admin">
+    <button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
     <div class="grid">
       <section>
         <h2>🔐 Admin Password - 1234</h2>
         <p>Admin Phone (for Forgot): <b id="adminPhoneDisplay"></b></p>
         <input id="adminPhone" placeholder="Admin Phone e.g. 071...">
-        <div class="passWrap">
-          <input id="newAdminPass" type="password" placeholder="New Admin Password">
-          <button class="eye" onclick="toggleEye('newAdminPass', this)">👁️</button>
-        </div>
+        <div class="passWrap"><input id="newAdminPass" type="password" placeholder="New Admin Password"><button class="eye" onclick="toggleEye('newAdminPass', this)">👁️</button></div>
         <button class="btn" onclick="changeAdminPass()">Change Admin Password + Save Phone</button>
         <hr>
         <h2>Add Operator - ADMIN Only</h2>
         <p style="font-size:13px">Operator ataingia kwa <b>Contact</b> + Password. Contact haijionyeshi popote.</p>
         <input id="opName" placeholder="Operator Full Name * e.g. Mary Wanjiru">
         <input id="opPhone" placeholder="Operator Contact * e.g. 0712345678">
-        <div class="passWrap">
-          <input id="opPass" type="password" placeholder="Operator Password * e.g. 1234">
-          <button class="eye" onclick="toggleEye('opPass', this)">👁️</button>
-        </div>
+        <div class="passWrap"><input id="opPass" type="password" placeholder="Operator Password * e.g. 1234"><button class="eye" onclick="toggleEye('opPass', this)">👁️</button></div>
         <button class="btn" onclick="addOperator()">Add Operator</button>
         <div id="opList"></div>
       </section>
@@ -363,8 +273,30 @@
         <hr>
         <button class="btn" style="background:#64748B" onclick="resetDemo()">🔄 Reset to Demo (Fix Operator Password)</button><br><br>
         <button class="btn red" style="width:100%;padding:12px" onclick="clearAll()">Clear All Data</button>
+        <br><br>
+        <button class="btn" style="background:#64748B" onclick="goBack()">← Back to Dashboard</button>
       </section>
     </div>
+
+    <!-- ===== PRODUCTS LIST KWENYE ADMIN SIDE - ADMIN ANAONA NA KUBADILISHA BEI ===== -->
+    <section>
+      <h2>📦 Products List - Admin Side (Admin Can Change Prices Here Too)</h2>
+      <p style="font-size:13px;color:#64748B">Hapa Admin anaona bidhaa zote na anaweza kubadilisha bei moja kwa moja. Operator haoni hii sehemu ya kubadilisha bei.</p>
+      <div class="flex">
+        <select id="filterCatAdmin" onchange="render()">
+          <option value="All">All Categories</option>
+          <option value="Groceries">Groceries</option>
+          <option value="Foodstuffs">Foodstuffs</option>
+          <option value="Utensils">Utensils</option>
+          <option value="Snacks">Snacks</option>
+          <option value="Others">Others</option>
+        </select>
+        <input id="searchProdAdmin" oninput="render()" placeholder="Search product in Admin...">
+      </div>
+      <div style="overflow-x:auto">
+        <table><thead><tr><th>Product / Category</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action - Change Price</th></tr></thead><tbody id="prodTableAdmin"></tbody></table>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -380,16 +312,13 @@
   </div>
 </div>
 
-<!-- FORGOT - ADMIN TU -->
+<!-- FORGOT -->
 <div class="modal" id="forgotModal">
   <div class="modalBox">
     <h2 style="color:#6D28D9">🔑 Forgot Admin Password</h2>
     <p style="font-size:13px">Enter Admin Phone Number to reset. Operator: Contact Shop Admin.</p>
     <input id="forgotPhone" placeholder="Admin Phone e.g. 071...">
-    <div class="passWrap">
-      <input id="forgotNewPass" type="password" placeholder="New Password">
-      <button class="eye" onclick="toggleEye('forgotNewPass', this)">👁️</button>
-    </div>
+    <div class="passWrap"><input id="forgotNewPass" type="password" placeholder="New Password"><button class="eye" onclick="toggleEye('forgotNewPass', this)">👁️</button></div>
     <button class="btn green" onclick="resetAdminPass()">Reset Password</button>
     <button class="btn" style="background:#64748B;margin-top:8px" onclick="closeForgot()">Cancel</button>
   </div>
@@ -404,37 +333,29 @@ function applyLang(){
   localStorage.setItem('barakaLang', curLang);
 }
 function toggleLang(){ curLang = curLang==='en' ? 'sw' : 'en'; applyLang(); }
-
-// ---------- JICHO ----------
 function toggleEye(id, btn){
   let inp = document.getElementById(id);
   if(inp.type === 'password'){ inp.type='text'; btn.innerText='🙈'; }
   else { inp.type='password'; btn.innerText='👁️'; }
 }
-
-// ---------- TOAST SAVED ----------
 function showToast(msg){
   let t = document.getElementById('toast');
   t.innerText = msg;
   t.style.display = 'block';
   setTimeout(()=>{ t.style.display='none'; }, 3000);
 }
-
-// ---------- HARD RESET - INAFUTA DATA ZA ZAMANI ----------
 function hardReset(){
-  if(confirm('Reset? Data zote za zamani zitafutwa na password itarudi 1234. Endelea?')){
+  if(confirm('Reset? Data za zamani zitafutwa na password itarudi 1234.')){
     localStorage.removeItem('barakaShop');
     localStorage.removeItem('mamuuShop');
-    localStorage.removeItem('propData');
     sessionStorage.clear();
     location.reload();
   }
 }
 
-// ---------- DATA - BARAKA SHOP ----------
+// ---------- DATA ----------
 let shop = JSON.parse(localStorage.getItem('barakaShop') || 'null');
 if(localStorage.getItem('mamuuShop')) localStorage.removeItem('mamuuShop');
-
 function getDemoData(){
   return {
     name:'BARAKA SHOP',
@@ -445,31 +366,26 @@ function getDemoData(){
       { name:'Kevin Otieno', user:'0701234567', phone:'0701234567', pass:'1234', role:'operator' }
     ],
     products:[
-      // GROCERIES - 5
       { id:1, name:'Cooking Oil 1L', cat:'Groceries', unit:'pieces', buy:350, sell:420, qty:12, low:3 },
       { id:2, name:'Soap Bar', cat:'Groceries', unit:'pieces', buy:90, sell:130, qty:20, low:5 },
       { id:3, name:'Detergent Powder 1kg', cat:'Groceries', unit:'packets', buy:220, sell:280, qty:15, low:3 },
       { id:4, name:'Toothpaste', cat:'Groceries', unit:'pieces', buy:150, sell:200, qty:18, low:5 },
       { id:5, name:'Salt 1kg', cat:'Groceries', unit:'packets', buy:80, sell:110, qty:30, low:10 },
-      // FOODSTUFFS - 5
       { id:6, name:'Sugar 1kg', cat:'Foodstuffs', unit:'kg', buy:150, sell:180, qty:25, low:5 },
       { id:7, name:'Rice 1kg', cat:'Foodstuffs', unit:'kg', buy:160, sell:200, qty:18, low:5 },
       { id:8, name:'Maize Flour 2kg', cat:'Foodstuffs', unit:'bags', buy:240, sell:290, qty:10, low:2 },
       { id:9, name:'Wheat Flour 2kg', cat:'Foodstuffs', unit:'bags', buy:260, sell:310, qty:8, low:2 },
       { id:10, name:'Beans 1kg', cat:'Foodstuffs', unit:'kg', buy:180, sell:220, qty:14, low:3 },
-      // UTENSILS - 5
       { id:11, name:'Sufuria Large', cat:'Utensils', unit:'pieces', buy:800, sell:1100, qty:6, low:2 },
       { id:12, name:'Plate Set', cat:'Utensils', unit:'pieces', buy:400, sell:550, qty:9, low:2 },
       { id:13, name:'Cup Set', cat:'Utensils', unit:'pieces', buy:300, sell:420, qty:11, low:2 },
       { id:14, name:'Knife Set', cat:'Utensils', unit:'pieces', buy:250, sell:350, qty:7, low:2 },
       { id:15, name:'Bucket 20L', cat:'Utensils', unit:'pieces', buy:350, sell:480, qty:10, low:3 },
-      // SNACKS - 5
       { id:16, name:'Biscuits', cat:'Snacks', unit:'packets', buy:40, sell:60, qty:30, low:10 },
       { id:17, name:'Bread', cat:'Snacks', unit:'packets', buy:60, sell:80, qty:20, low:5 },
       { id:18, name:'Soda 500ml', cat:'Snacks', unit:'pieces', buy:55, sell:80, qty:24, low:5 },
       { id:19, name:'Crisps', cat:'Snacks', unit:'packets', buy:30, sell:50, qty:28, low:10 },
       { id:20, name:'Chocolate', cat:'Snacks', unit:'pieces', buy:70, sell:100, qty:16, low:5 },
-      // OTHERS - 5
       { id:21, name:'Torch Battery', cat:'Others', unit:'pieces', buy:50, sell:80, qty:22, low:5 },
       { id:22, name:'Matches Box', cat:'Others', unit:'boxes', buy:20, sell:35, qty:40, low:10 },
       { id:23, name:'Candle', cat:'Others', unit:'pieces', buy:30, sell:50, qty:25, low:5 },
@@ -480,7 +396,6 @@ function getDemoData(){
     debts:[ { id:1, type:'debtor', name:'Mama Njoroge', amt:900, date:'2026-12-12', note:'2kg Sugar', status:'Unpaid' } ]
   };
 }
-
 if(!shop){
   shop = getDemoData();
   let t = new Date().toISOString().slice(0,10);
@@ -488,13 +403,18 @@ if(!shop){
   shop.expenses = [{ id:1, name:'Transport', amt:500, date:t }];
   localStorage.setItem('barakaShop', JSON.stringify(shop));
 }
+// Kama products zimefutwa kimakosa, rudisha demo products
+if(!shop.products || shop.products.length === 0){
+  shop.products = getDemoData().products;
+  localStorage.setItem('barakaShop', JSON.stringify(shop));
+}
 
 let currentUser = null;
 let lastSale = null;
+let historyStack = ['dash'];
 
 function save(){ localStorage.setItem('barakaShop', JSON.stringify(shop)); render(); }
 function todayStr(){ return new Date().toISOString().slice(0,10); }
-
 document.getElementById('today').innerText = todayStr();
 document.getElementById('sDate').value = todayStr();
 document.getElementById('eDate').value = todayStr();
@@ -528,30 +448,21 @@ function updateLoginHint(){
   }
 }
 updateLoginHint();
-
 function doLogin(){
   let role = loginRole.value;
   let u = loginUser.value.trim();
   let p = loginPass.value;
   let found = null;
-
-  if(role === 'admin'){
-    found = shop.users.find(x => x.role==='admin' && x.pass===p);
-  } else {
+  if(role === 'admin'){ found = shop.users.find(x => x.role==='admin' && x.pass===p); }
+  else {
     let norm = normalizeContact(u);
-    found = shop.users.find(x => {
-      if(x.role !== 'operator') return false;
-      let stored = normalizeContact(x.phone || x.user || '');
-      return stored === norm && x.pass === p;
-    });
+    found = shop.users.find(x => { if(x.role !== 'operator') return false; let stored = normalizeContact(x.phone || x.user || ''); return stored === norm && x.pass === p; });
   }
-
   if(!found){
     loginErr.style.display='block';
-    loginErr.innerText = role==='admin' ? 'Wrong Admin Password! Try 1234 or press RESET button below' : 'Wrong Contact or Password! Try 0712345678 / 1234. If forgot, contact Shop Admin or press RESET.';
+    loginErr.innerText = role==='admin' ? 'Wrong Admin Password! Try 1234 or press RESET' : 'Wrong Contact or Password! Try 0712345678 / 1234. If forgot, contact Shop Admin or press RESET.';
     return;
   }
-
   currentUser = found;
   sessionStorage.setItem('barakaUser', JSON.stringify({name:found.name, role:found.role}));
   document.getElementById('login').style.display = 'none';
@@ -560,9 +471,7 @@ function doLogin(){
   showToast('✅ Welcome ' + found.name);
   render();
 }
-
 function doLogout(){ sessionStorage.removeItem('barakaUser'); location.reload(); }
-
 let savedUser = sessionStorage.getItem('barakaUser');
 if(savedUser){
   let tmp = JSON.parse(savedUser);
@@ -571,23 +480,31 @@ if(savedUser){
   document.getElementById('who').innerText = currentUser.role.toUpperCase() + ' : ' + currentUser.name + ' - ' + shop.name;
   if(currentUser.role !== 'admin') document.getElementById('adminTab').style.display = 'none';
 }
-
 function isAdmin(){ return currentUser && currentUser.role==='admin'; }
 
+// FIX: show() inaficha .page tu, sio nav
 function show(id, btn){
-  document.querySelectorAll('.wrap > div[id]').forEach(d=>{ if(d.id!=='lowAlert') d.classList.add('hidden'); });
+  document.querySelectorAll('.page').forEach(d=>d.classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  document.querySelectorAll('#mainNav button[data-page]').forEach(b=>b.classList.remove('active'));
+  let activeBtn = document.querySelector(`#mainNav button[data-page="${id}"]`);
+  if(activeBtn) activeBtn.classList.add('active');
+  if(historyStack[historyStack.length-1] !== id){ historyStack.push(id); }
+  if(historyStack.length > 10) historyStack.shift();
 }
-
-function switchToOperator(){
-  if(confirm('Switch to Operator View?')){
-    doLogout();
-  }
+function goBack(){
+  if(historyStack.length > 1){
+    historyStack.pop();
+    let prev = historyStack[historyStack.length-1];
+    document.querySelectorAll('.page').forEach(d=>d.classList.add('hidden'));
+    document.getElementById(prev).classList.remove('hidden');
+    document.querySelectorAll('#mainNav button[data-page]').forEach(b=>b.classList.remove('active'));
+    let activeBtn = document.querySelector(`#mainNav button[data-page="${prev}"]`);
+    if(activeBtn) activeBtn.classList.add('active');
+  } else { show('dash', null); }
 }
+function switchToOperator(){ if(confirm('Switch to Operator View?')){ doLogout(); } }
 
-// ---------- TOTAL PRICE ----------
 function updateTotal(){
   let p = shop.products.find(x=>x.id==sProd.value);
   let qty = parseFloat(sQty.value) || 0;
@@ -599,7 +516,6 @@ function updateTotal(){
   document.getElementById('liveDetail').innerText = p ? `${p.name} - ${qty} ${unit} x Ksh ${price}` : 'Select product and qty';
 }
 
-// ---------- FORGOT - ADMIN TU ----------
 function forgotPass(e){ e.preventDefault(); document.getElementById('forgotModal').style.display='flex'; }
 function closeForgot(){ document.getElementById('forgotModal').style.display='none'; }
 function resetAdminPass(){
@@ -612,7 +528,6 @@ function resetAdminPass(){
   admin.pass = newPass; save(); closeForgot(); alert('Password Reset! Login now'); showToast('✅ Password Reset!');
 }
 
-// ---------- BACKUP ----------
 function exportBackup(){
   let blob = new Blob([JSON.stringify(shop, null, 2)], {type:'application/json'});
   let a = document.createElement('a');
@@ -645,7 +560,6 @@ function resetDemo(){
   }
 }
 
-// ---------- PRODUCTS ----------
 function addProduct(){
   if(!isAdmin()) return alert('Only ADMIN can add product!');
   if(!pName.value.trim() || !pBuy.value || !pSell.value) return alert('Fill all');
@@ -674,7 +588,6 @@ function fillPrice(){
   if(p){ sPrice.value = p.sell; sUnit.value = p.unit; updateTotal(); }
 }
 
-// ---------- SALES ----------
 function addSale(){
   if(!sProd.value) return alert('Select Product first!');
   if(!sQty.value || parseFloat(sQty.value) <= 0) return alert('Enter Qty! e.g. 2');
@@ -701,7 +614,6 @@ function addSale(){
   if(document.getElementById('needReceipt').checked){ setTimeout(()=>{ showReceipt(sale); }, 500); }
 }
 
-// ---------- EXPENSES & DEBTS ----------
 function addExpense(){
   if(!eName.value.trim() || !eAmt.value) return alert('Fill');
   shop.expenses.push({ id:Date.now(), name:eName.value.trim(), amt:parseFloat(eAmt.value), date:eDate.value||todayStr() });
@@ -715,7 +627,6 @@ function addDebt(){
 function payDebt(id){ let d = shop.debts.find(x=>x.id==id); d.status = d.status==='Paid' ? 'Unpaid' : 'Paid'; save(); }
 function delItem(type, id){ if(confirm('Delete?')){ shop[type] = shop[type].filter(x=>x.id!=id); save(); } }
 
-// ---------- ADMIN ----------
 function changeAdminPass(){
   if(!isAdmin()) return alert('Only ADMIN!');
   let admin = shop.users.find(x=>x.role==='admin');
@@ -740,7 +651,6 @@ function saveShop(){
 }
 function clearAll(){ if(!isAdmin()) return; if(confirm('Clear All?')){ localStorage.removeItem('barakaShop'); location.reload(); } }
 
-// ---------- RECEIPT ----------
 function buildReceiptText(s){
   return `*${shop.name.toUpperCase()}*\n----------------------\nRECEIPT #${s.id}\nDate: ${s.date}\nServed by: ${s.op}\nCustomer: ${s.cust}\n----------------------\n${s.prod}\n${s.qty} ${s.unit} x Ksh ${s.price} = Ksh ${s.total.toLocaleString()}\n----------------------\nTOTAL: Ksh ${s.total.toLocaleString()}\nPayment: ${s.pay}\n----------------------\nThank you! Karibu Tena!`;
 }
@@ -786,11 +696,24 @@ function printReceipt(){
 }
 function resendReceipt(id){ let s = shop.sales.find(x=>x.id==id); if(s) showReceipt(s); }
 
-// ---------- PROFIT ----------
 function getWeekStart(d){ let dt = new Date(d); let day = dt.getDay(); let diff = dt.getDate() - day + (day===0 ? -6 : 1); return new Date(dt.setDate(diff)).toISOString().slice(0,10); }
 function profitOf(list){ let g=0; list.forEach(x=>{ let c=x.buy; if(x.unit==='grams') c=x.buy/1000; g+=x.total-(c*x.qty); }); return g; }
 
-// ---------- RENDER ----------
+// ---------- RENDER - PRODUCTS LIST IN 3 PLACES ----------
+function buildProductRow(p, showEdit){
+  let val = p.qty * p.sell;
+  let isLow = p.qty <= p.low;
+  let actionBtns = '';
+  if(showEdit && isAdmin()){
+    actionBtns = `<button class="btn blue" style="width:auto;padding:6px 10px" onclick="editPrice(${p.id})">Edit Price</button> <button class="btn green" style="width:auto;padding:6px 10px" onclick="addStock(${p.id})">+ Stock</button> <button class="btn red" onclick="delProd(${p.id})">Delete</button>`;
+  } else if(showEdit && !isAdmin()){
+    actionBtns = `<span style="font-size:12px;color:#64748B">View Only</span>`;
+  } else {
+    actionBtns = isAdmin() ? `<button class="btn blue" style="width:auto;padding:6px 10px" onclick="editPrice(${p.id})">Edit Price</button>` : `<span style="font-size:12px">View Only</span>`;
+  }
+  return `<tr><td><b>${p.name}</b><br><span class="badge cat">${p.cat}</span></td><td>${p.unit}<br><b>${p.qty}</b> ${isLow?'<span class="badge low">LOW!</span>':'<span class="badge ok">OK</span>'}</td><td>Buy: ${p.buy}<br>Sell: <b>${p.sell}</b></td><td>Ksh ${val.toLocaleString()}</td><td>${actionBtns}</td></tr>`;
+}
+
 function render(){
   let admin = shop.users.find(x=>x.role==='admin');
   if(admin){ adminPhoneDisplay.innerText = '***' + (admin.phone||'').slice(-4) + ' (hidden)'; adminPhone.value = admin.phone; }
@@ -846,20 +769,23 @@ function render(){
   let highP = Object.entries(profitBy).sort((a,b)=>b[1]-a[1]).slice(0,3);
   profitList.innerHTML = highP.length ? highP.map((f,i)=>`<div class="rec">💰 #${i+1} ${f[0]} - Profit Ksh ${Math.round(f[1]).toLocaleString()}</div>`).join('') : 'No sales yet';
 
+  // 1. Products - Stock Page
   let q = (searchProd.value||'').toLowerCase();
   let catF = filterCat.value;
-  let filtered = shop.products.filter(p=>{
-    if(catF !== 'All' && p.cat !== catF) return false;
-    if(q && !p.name.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  prodTable.innerHTML = filtered.map(p=>{
-    let val = p.qty * p.sell; let isLow = p.qty <= p.low;
-    let actionBtns = isAdmin()
-      ? `<button class="btn blue" style="width:auto;padding:6px 10px" onclick="editPrice(${p.id})">Edit Price</button> <button class="btn green" style="width:auto;padding:6px 10px" onclick="addStock(${p.id})">+ Stock</button> <button class="btn red" onclick="delProd(${p.id})">Delete</button>`
-      : `<span style="font-size:12px;color:#64748B">View Only - Contact Admin to change price</span>`;
-    return `<tr><td><b>${p.name}</b><br><span class="badge cat">${p.cat}</span></td><td>${p.unit}<br><b>${p.qty}</b> ${isLow?'<span class="badge low">LOW!</span>':'<span class="badge ok">OK</span>'}</td><td>Buy: ${p.buy}<br>Sell: <b>${p.sell}</b></td><td>Ksh ${val.toLocaleString()}</td><td>${actionBtns}</td></tr>`;
-  }).join('') || '<tr><td colspan="5">No products</td></tr>';
+  let filtered = shop.products.filter(p=>{ if(catF !== 'All' && p.cat !== catF) return false; if(q && !p.name.toLowerCase().includes(q)) return false; return true; });
+  prodTable.innerHTML = filtered.map(p=>buildProductRow(p, true)).join('') || '<tr><td colspan="5">No products - Click RESET to restore 25 products</td></tr>';
+
+  // 2. Products - Dashboard (Admin + Operator)
+  let qD = (document.getElementById('searchProdDash').value||'').toLowerCase();
+  let catD = document.getElementById('filterCatDash').value;
+  let filteredDash = shop.products.filter(p=>{ if(catD !== 'All' && p.cat !== catD) return false; if(qD && !p.name.toLowerCase().includes(qD)) return false; return true; });
+  document.getElementById('prodTableDash').innerHTML = filteredDash.map(p=>buildProductRow(p, true)).join('') || '<tr><td colspan="5">No products</td></tr>';
+
+  // 3. Products - Admin Side
+  let qA = (document.getElementById('searchProdAdmin').value||'').toLowerCase();
+  let catA = document.getElementById('filterCatAdmin').value;
+  let filteredAdmin = shop.products.filter(p=>{ if(catA !== 'All' && p.cat !== catA) return false; if(qA && !p.name.toLowerCase().includes(qA)) return false; return true; });
+  document.getElementById('prodTableAdmin').innerHTML = filteredAdmin.map(p=>buildProductRow(p, true)).join('') || '<tr><td colspan="5">No products</td></tr>';
 
   let sq = (searchSale.value||'').toLowerCase();
   saleTable.innerHTML = shop.sales.filter(s=>(s.prod+s.pay+(s.op||'')).toLowerCase().includes(sq)).slice().reverse().map(s=>`
@@ -871,15 +797,18 @@ function render(){
   totalDebtor.innerText = 'Ksh ' + shop.debts.filter(d=>d.type==='debtor'&&d.status==='Unpaid').reduce((s,x)=>s+x.amt,0).toLocaleString();
   totalCreditor.innerText = 'Ksh ' + shop.debts.filter(d=>d.type==='creditor'&&d.status==='Unpaid').reduce((s,x)=>s+x.amt,0).toLocaleString();
   debtTable.innerHTML = shop.debts.slice().reverse().map(d=>`<tr><td><span class="badge">${d.type}</span><br><b>${d.name}</b><br>${d.note||''}</td><td>Ksh ${d.amt.toLocaleString()}<br>${d.date}</td><td>${d.status}</td><td><button class="btn green" style="width:auto;padding:6px 10px" onclick="payDebt(${d.id})">${d.status==='Paid'?'Mark Unpaid':'Mark Paid'}</button> <button class="btn red" onclick="delItem('debts',${d.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">No debts</td></tr>';
+
   opList.innerHTML = shop.users.filter(u=>u.role==='operator').map(u=>`
     <p style="background:#F5F3FF;padding:10px;border-radius:8px"><b>${u.name}</b><br>Contact: **** (Hidden)<br>Password: ${u.pass} <button class="btn red" onclick="delOperator('${u.phone}')">Remove</button></p>`).join('') || 'No operators';
   shopName.value = shop.name;
+
   let rd = repDate.value || today;
   let dSales = shop.sales.filter(x=>x.date===rd);
   let dExp = shop.expenses.filter(x=>x.date===rd);
   let dGross = profitOf(dSales);
   let dExpT = dExp.reduce((s,x)=>s+x.amt,0);
   reportBox.innerHTML = `<h3>Report ${rd}</h3><p>Sales: <b>Ksh ${dSales.reduce((s,x)=>s+x.total,0).toLocaleString()}</b></p><p>Gross: Ksh ${dGross.toLocaleString()} | Expenses: Ksh ${dExpT.toLocaleString()} | Net: <b style="color:#16A34A">Ksh ${(dGross-dExpT).toLocaleString()}</b></p>`;
+
   applyLang();
 }
 

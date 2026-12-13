@@ -1,0 +1,831 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BARAKA SHOP - POS</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#6D28D9;color:#2E1065}
+.top{background:#4C1D95;color:white;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:50}
+.top h1{margin:0;font-size:22px}.top h1 span{color:#A7F3D0}
+.top button{border:0;padding:9px 12px;border-radius:20px;font-weight:bold;cursor:pointer;background:white;color:#6D28D9}
+.wrap{max-width:1150px;margin:15px auto;padding:0 12px}
+#mainNav{display:flex;gap:8px;flex-wrap:wrap;background:white;padding:12px;border-radius:14px;margin-bottom:12px;border:3px solid #6D28D9}
+#mainNav button{border:0;padding:12px 16px;border-radius:20px;background:#EDE9FE;color:#6D28D9;font-weight:bold;cursor:pointer}
+#mainNav button.active{background:#6D28D9;color:white}
+#mainNav button.homeBtn{background:#16A34A;color:white}
+#mainNav button.adminBtn{background:#2563EB;color:white}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.card{background:white;padding:14px;border-radius:14px;border-top:4px solid #6D28D9;cursor:pointer}
+.card h3{margin:0;color:#64748B;font-size:12px}.card b{font-size:20px;color:#4C1D95}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;align-items:start}
+section{background:white;padding:18px;border-radius:14px;margin-bottom:12px}
+section h2{color:#6D28D9;margin-top:0}
+input,select{width:100%;padding:11px;margin:6px 0;border:2px solid #DDD6FE;border-radius:8px}
+button.btn{background:#6D28D9;color:white;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%}
+button.green{background:#16A34A}button.blue{background:#2563EB}button.orange{background:#F59E0B}button.purple{background:#9333EA}
+button.red{background:#EF4444;padding:6px 10px;width:auto;font-size:12px;border:0;border-radius:6px;color:white;cursor:pointer}
+button.backSmall{background:#64748B;color:white;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#EDE9FE;color:#6D28D9;padding:9px;text-align:left}td{padding:9px;border-bottom:1px solid #EDE9FE;vertical-align:top}
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block}.low{background:#FEE2E2;color:#991B1B}.ok{background:#DCFCE7;color:#166534}.cat{background:#DBEAFE;color:#2563EB}
+.flex{display:flex;gap:8px}.flex>*{flex:1}.hidden{display:none}
+.totalBox{background:#F5F3FF;border:2px solid #6D28D9;padding:14px;border-radius:10px;margin:10px 0;text-align:center}.totalBox b{font-size:24px;color:#6D28D9}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16A34A;color:white;padding:14px 24px;border-radius:30px;font-weight:bold;display:none;z-index:999}
+#login{position:fixed;inset:0;background:#4C1D95;display:flex;align-items:center;justify-content:center;z-index:100;padding:15px}
+.loginBox{background:white;width:100%;max-width:430px;padding:28px;border-radius:16px;text-align:center}.loginBox h1{color:#6D28D9}.loginBox .loginBtn{background:#6D28D9;color:white;border:0;padding:13px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(76,29,149,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:15px}.modalBox{background:white;width:100%;max-width:430px;padding:20px;border-radius:14px;max-height:90vh;overflow:auto}
+.receipt{border:2px dashed #6D28D9;padding:15px;border-radius:10px;background:white;font-family:monospace;font-size:14px}
+.permRow{display:flex;justify-content:space-between;align-items:center;background:#F5F3FF;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #DDD6FE}
+.permRow b{font-size:14px}.permRow span{font-size:12px;color:#64748B}
+.switch{position:relative;width:52px;height:28px;background:#CBD5E1;border-radius:20px;cursor:pointer;flex-shrink:0;border:0}
+.switch.on{background:#16A34A}
+.switchKnob{position:absolute;top:3px;left:3px;width:22px;height:22px;background:white;border-radius:50%;transition:.2s}
+.switch.on .switchKnob{left:27px}
+@media(max-width:700px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="toast">✅ SAVED!</div>
+
+<div id="login">
+<div class="loginBox">
+<h1>💜 BARAKA SHOP</h1>
+<p id="loginTitle">SHOP ADMIN LOGIN - Password Only</p>
+<select id="loginRole" onchange="updateLoginHint()"><option value="admin">SHOP ADMIN</option><option value="operator">OPERATOR</option></select>
+<div id="userField" style="display:none"><input id="loginUser" placeholder="Operator Contact e.g. 0712345678"></div>
+<input id="loginPass" type="password" placeholder="Password - 1234">
+<button class="loginBtn" onclick="doLogin()">LOGIN</button>
+<button onclick="localStorage.clear();location.reload();" style="background:#F59E0B;color:white;border:0;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer">🔄 RESET</button>
+<div id="forgotArea"><p><a href="#" onclick="forgotPass(event)">Forgot Password?</a></p></div>
+<div id="operatorHelp" style="display:none"><p style="font-size:13px">Forgot Password? Contact Shop Admin.</p></div>
+<p id="loginErr" style="color:red;display:none">Wrong password!</p>
+<p style="font-size:12px;color:#64748B" id="loginHelp">Admin: Password 1234<br>Operator: 0712345678 / 1234</p>
+</div>
+</div>
+
+<div class="top">
+<h1>💜 BARAKA <span>SHOP</span></h1>
+<div>
+<button onclick="toggleLang()" id="langBtn">🌐 SW - Kiswahili</button>
+<span id="who" style="background:#fff;color:#6D28D9;padding:6px 12px;border-radius:20px;font-weight:bold"></span>
+<span id="today"></span>
+<button onclick="doLogout()" id="logoutBtn">Logout</button>
+</div>
+</div>
+
+<div class="wrap">
+<div id="mainNav">
+<button onclick="goBack()" style="background:#64748B;color:white">← Back</button>
+<button onclick="showPage('dash')" style="background:#16A34A;color:white">🏠 <span id="navHome">Home</span></button>
+<button onclick="showPage('dash')" data-page="dash" class="active">📊 <span id="navDash">Dashboard</span></button>
+<button onclick="showPage('sales')" data-page="sales">🛒 <span id="navSales">Sales</span></button>
+<button onclick="showPage('stock')" data-page="stock">📦 <span id="navStock">Stock</span></button>
+<button class="admin-only perm-expenses" onclick="showPage('exp')" data-page="exp">💸 <span id="navExp">Expenses</span></button>
+<button class="admin-only perm-debts" onclick="showPage('debt')" data-page="debt">📒 <span id="navDebt">Debts</span></button>
+<button class="admin-only perm-reports" onclick="showPage('reports')" data-page="reports">📈 <span id="navRep">Reports</span></button>
+<button class="admin-only" onclick="showPage('admin')" id="adminTab" data-page="admin" style="background:#2563EB;color:white">⚙️ <span id="navAdmin">Admin Panel</span></button>
+</div>
+
+<div id="lowAlert"></div>
+
+<div class="page" id="dash">
+<div id="operatorHero" style="display:none"><div style="background:#16A34A;color:white;padding:20px;border-radius:14px;text-align:center;margin-bottom:12px"><h2 id="opWelcome">👋 Welcome! You Are On Duty</h2><p id="opSub">Your job is to sell. Admin decides what else you can edit.</p><p id="opPermsInfo" style="background:rgba(255,255,255,.2);padding:10px;border-radius:8px;font-size:13px"></p><button onclick="showPage('sales')" style="background:white;color:#16A34A;border:0;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer">🛒 <span id="opSellBtn">SELL NOW</span> →</button><p><span id="opTodayLabel">My Sales Today:</span> <b id="opTodaySales">Ksh 0</b> | <span id="opItemsLabel">Items:</span> <b id="opTodayItems">0</b></p></div></div>
+
+<div class="cards admin-only" id="adminCards">
+<div class="card" onclick="showPage('stock')"><h3 id="card1Title">TOTAL SELLING PRICE OF SHOP</h3><b id="dStockVal">Ksh 0</b><p>Cost: <span id="dStockCost">Ksh 0</span></p></div>
+<div class="card" onclick="showPage('sales')"><h3 id="card2Title">TOTAL SALES VALUE</h3><b id="dSales">Ksh 0</b><p>Items: <span id="dItems">0</span></p></div>
+<div class="card" onclick="showPage('reports')"><h3 id="card3Title">TODAY NET PROFIT</h3><b id="dTodayProfit" style="color:#16A34A">Ksh 0</b><p>Today Sales: <span id="dTodaySales">Ksh 0</span></p></div>
+<div class="card" onclick="showPage('stock')"><h3 id="card4Title">LOW STOCK</h3><b id="dLow" style="color:#DC2626">0</b><p>Products: <span id="dProd">0</span></p></div>
+</div>
+
+<div id="operatorCards" style="display:none"><div class="cards" style="grid-template-columns:1fr 1fr"><div class="card" onclick="showPage('sales')"><h3 id="opCard1">MY SALES TODAY</h3><b id="opCardSales">Ksh 0</b><p>Items: <span id="opCardItems">0</span></p></div><div class="card" onclick="showPage('stock')"><h3 id="opCard2">PRODUCTS IN SHOP</h3><b id="opCardProd">0</b></div></div></div>
+
+<!-- OPERATOR PERMISSIONS INFO - INAONEKANA KWA OPERATOR KAMA ADMIN AMEMRUHUSU KUONA COST / PROFIT -->
+<div id="operatorProfitCards" style="display:none"><div class="cards" style="grid-template-columns:1fr 1fr"><div class="card"><h3>TODAY NET PROFIT (Allowed by Admin)</h3><b id="opProfit" style="color:#16A34A">Ksh 0</b></div><div class="card"><h3>TOTAL STOCK COST (Allowed by Admin)</h3><b id="opCost">Ksh 0</b></div></div></div>
+
+<div class="grid admin-only" id="adminGrid">
+<section>
+<h2 id="dailyTitle">Daily / Weekly / Monthly</h2>
+<p>Today Gross: <b id="rTodayGross">Ksh 0</b> | Net: <b id="rTodayNet" style="color:#16A34A">Ksh 0</b></p>
+<p>Week Gross: <b id="rWeekGross">Ksh 0</b> | Net: <b id="rWeekNet" style="color:#16A34A">Ksh 0</b></p>
+<p>Month Gross: <b id="rMonthGross">Ksh 0</b> | Net: <b id="rMonthNet" style="color:#16A34A">Ksh 0</b></p>
+<button class="btn blue" onclick="showPage('reports')">📈 Open Reports →</button>
+<hr>
+<h3>💾 Backup</h3>
+<div class="flex"><button class="btn green" onclick="exportBackup()">⬇ Export Backup</button><button class="btn blue" onclick="backupEmail()">📧 Send via Email</button></div>
+<button class="btn orange" style="margin-top:8px" onclick="backupDrive()">☁️ Backup to Google Drive</button>
+<button class="btn blue" onclick="document.getElementById('importFile').click()" style="margin-top:8px">⬆ Import Backup</button>
+<input type="file" id="importFile" class="hidden" accept=".json" onchange="importBackup(event)">
+</section>
+<section><h2>🔥 Recommendations</h2><h3>Fast Moving</h3><div id="fastList"></div><h3>High Profit</h3><div id="profitList"></div></section>
+</div>
+
+<section>
+<h2>📦 <span id="prodTitle">Products List</span> (<span id="prodCountDash">0</span> Products)</h2>
+<p id="prodHint" style="font-size:13px;color:#64748B">Admin decides what Operator can edit.</p>
+<p style="background:#FEF3C7;padding:10px;border-radius:8px">Products in memory: <b id="debugCount">?</b> - Same as TEST, cannot be 0</p>
+<div class="flex">
+<select id="filterCatDash" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select>
+<input id="searchProdDash" oninput="render()" placeholder="Search product...">
+</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Product / Category</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action</th></tr></thead><tbody id="prodTableDash"></tbody></table></div>
+</section>
+</div>
+
+<div class="page hidden" id="sales">
+<button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
+<div class="grid">
+<section><h2>🛒 Enter Sale</h2><p>Selling as: <b id="sellerName"></b></p><label>1. Select Product</label><select id="sProd" onchange="fillPrice()"><option value="">-- Select --</option></select><label>2. Qty</label><div class="flex"><input id="sQty" type="number" step="0.01" placeholder="Qty e.g. 2" oninput="updateTotal()"><select id="sUnit"><option value="pieces">Pieces</option><option value="kg">Kilograms (kg)</option><option value="grams">Grams (g)</option><option value="bags">Bags</option><option value="boxes">Boxes</option><option value="packets">Packets</option><option value="bundles">Bundles</option></select></div><label>3. Selling Price</label><input id="sPrice" type="number" placeholder="Selling Price" oninput="updateTotal()"><label>Date</label><input id="sDate" type="date"><select id="sPay"><option value="Cash">Cash</option><option value="Mpesa">M-Pesa</option><option value="Debt">On Debt</option></select><input id="sCust" placeholder="Customer Name"><input id="sPhone" placeholder="Customer WhatsApp"><label><input type="checkbox" id="needReceipt" checked style="width:auto"> Customer Needs Receipt?</label><div class="totalBox">TOTAL PRICE<br><b id="liveTotal">Ksh 0</b><br><span id="liveDetail">Select product and qty</span></div><button class="btn green" onclick="addSale()">✅ Record Sale + Show Receipt</button></section>
+<section><h2>Sales List</h2><input id="searchSale" oninput="render()" placeholder="Search..."><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Product / Qty</th><th>Total</th><th>Sold By</th><th>Receipt</th></tr></thead><tbody id="saleTable"></tbody></table></div></section>
+</div>
+</div>
+
+<div class="page hidden" id="stock">
+<button class="backSmall" onclick="goBack()">← Back to Dashboard</button>
+<!-- CATEGORY MANAGE - VISIBLE IF ADMIN ALLOWED OPERATOR -->
+<div id="catManageSection">
+<section>
+<h2>🏷️ Manage Categories</h2>
+<p id="catManageHint" style="font-size:13px;color:#64748B">Admin controls if Operator can edit categories.</p>
+<div class="flex"><input id="catSearch" oninput="render()" placeholder="Search product to change its category..."><select id="catFilter" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Product</th><th>Current Category</th><th>Change Category To</th><th>Action</th></tr></thead><tbody id="catTable"></tbody></table></div>
+</section>
+</div>
+<div class="grid">
+<section class="admin-only perm-addProduct"><h2>📦 Add Product - ADMIN ONLY (Unless Admin Allows Operator)</h2><input id="pName" placeholder="Product Name *"><select id="pCat"><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select><select id="pUnit"><option value="kg">Kilograms (kg)</option><option value="grams">Grams (g)</option><option value="pieces">Pieces</option><option value="bags">Bags</option><option value="boxes">Boxes</option><option value="packets">Packets</option><option value="bundles">Bundles</option></select><div class="flex"><input id="pBuy" type="number" placeholder="Buying Price *"><input id="pSell" type="number" placeholder="Selling Price *"></div><div class="flex"><input id="pQty" type="number" step="0.01" placeholder="Stock Qty"><input id="pLow" type="number" placeholder="Low Alert At"></div><button class="btn" onclick="addProduct()">Add Product</button></section>
+<section><h2>All Products</h2><select id="filterCat" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select><input id="searchProd" oninput="render()" placeholder="Search..."><div style="overflow-x:auto"><table><thead><tr><th>Product / Cat</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Value</th><th>Action</th></tr></thead><tbody id="prodTable"></tbody></table></div></section>
+</div>
+</div>
+
+<div class="page hidden admin-only perm-expenses" id="exp"><button class="backSmall" onclick="goBack()">← Back</button><div class="grid"><section><h2>💸 Add Expense</h2><input id="eName" placeholder="Expense"><input id="eAmt" type="number" placeholder="Amount Ksh"><input id="eDate" type="date"><button class="btn orange" onclick="addExpense()">Add Expense</button></section><section><h2>Expenses</h2><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expTable"></tbody></table></div><p>Total: <b id="totalExp">Ksh 0</b></p></section></div></div>
+<div class="page hidden admin-only perm-debts" id="debt"><button class="backSmall" onclick="goBack()">← Back</button><div class="grid"><section><h2>📒 Add Debt</h2><select id="dType"><option value="debtor">Debtor - Customer Owes Me</option><option value="creditor">Creditor - I Owe Supplier</option></select><input id="dName" placeholder="Name"><input id="dAmt" type="number" placeholder="Amount Ksh"><input id="dDate" type="date"><input id="dNote" placeholder="Note"><button class="btn blue" onclick="addDebt()">Add Debt</button></section><section><h2>Debts</h2><p>Debtors: <b id="totalDebtor">Ksh 0</b> | Creditors: <b id="totalCreditor">Ksh 0</b></p><div style="overflow-x:auto"><table><thead><tr><th>Type / Name</th><th>Amount / Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="debtTable"></tbody></table></div></section></div></div>
+<div class="page hidden admin-only perm-reports" id="reports"><button class="backSmall" onclick="goBack()">← Back</button><section><h2>📈 Reports</h2><input id="repDate" type="date" onchange="render()"><div id="reportBox" style="background:#F5F3FF;padding:15px;border-radius:10px"></div></section></div>
+
+<div class="page hidden admin-only" id="admin">
+<button class="backSmall" onclick="goBack()">← Back</button>
+
+<!-- ===== ADMIN CONTROLS OPERATOR PERMISSIONS ===== -->
+<section style="border:3px solid #16A34A">
+<h2>🔐 Operator Permissions - Admin Decides What Operator Can Do</h2>
+<p style="font-size:13px;color:#64748B">Turn ON to allow Operator (Mary, Kevin) to do that thing. Turn OFF to block them. Changes apply immediately.</p>
+<div id="permList"></div>
+<div class="flex"><button class="btn green" onclick="allowAllPerms()">✅ Allow All</button><button class="btn" style="background:#64748B" onclick="blockAllPerms()">🚫 Block All (Sell Only)</button></div>
+<p style="font-size:12px;color:#64748B">Default: Operator can Sell + Edit Category only. Admin must turn ON the rest.</p>
+</section>
+
+<div class="grid">
+<section>
+<h2>🔐 Admin Password - 1234</h2>
+<p>Admin Phone: <b id="adminPhoneDisplay"></b></p>
+<input id="adminPhone" placeholder="Admin Phone"><input id="newAdminPass" type="password" placeholder="New Admin Password"><button class="btn" onclick="changeAdminPass()">Change Admin Password</button>
+<hr>
+<h2>Add Operator</h2>
+<input id="opName" placeholder="Operator Full Name *"><input id="opPhone" placeholder="Operator Contact *"><input id="opPass" type="password" placeholder="Operator Password *"><button class="btn" onclick="addOperator()">Add Operator</button>
+<div id="opList"></div>
+</section>
+<section>
+<h2>Shop Settings</h2>
+<input id="shopName" placeholder="Shop Name"><button class="btn green" onclick="saveShop()">Save Shop Name</button>
+<hr>
+<button class="btn blue" onclick="backupEmail()" style="margin-bottom:8px">📧 Backup via Email</button>
+<button class="btn orange" onclick="backupDrive()">☁️ Backup to Google Drive</button>
+<hr>
+<button class="btn red" style="width:100%;padding:12px" onclick="clearAll()">Clear All Data</button>
+</section>
+</div>
+<section><h2>📦 Products List - Admin Side</h2><div class="flex"><select id="filterCatAdmin" onchange="render()"><option value="All">All Categories</option><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select><input id="searchProdAdmin" oninput="render()" placeholder="Search..."></div><div style="overflow-x:auto"><table><thead><tr><th>Product / Category</th><th>Unit / Stock</th><th>Buy / Sell</th><th>Stock Value</th><th>Action</th></tr></thead><tbody id="prodTableAdmin"></tbody></table></div></section>
+</div>
+</div>
+
+<div class="modal" id="receiptModal"><div class="modalBox"><h2 style="text-align:center;color:#6D28D9">🧾 Receipt</h2><div class="receipt" id="receiptContent"></div><input id="receiptPhone" placeholder="Customer WhatsApp"><button class="btn green" onclick="sendReceiptWhatsApp()">📱 Send via WhatsApp</button><button class="btn blue" onclick="printReceipt()" style="margin-top:8px">🖨 Print Receipt</button><button class="btn" style="background:#64748B;margin-top:8px" onclick="closeReceipt()">Close</button></div></div>
+<div class="modal" id="forgotModal"><div class="modalBox"><h2>🔑 Forgot Admin Password</h2><input id="forgotPhone" placeholder="Admin Phone"><input id="forgotNewPass" type="password" placeholder="New Password"><button class="btn green" onclick="resetAdminPass()">Reset Password</button><button class="btn" style="background:#64748B;margin-top:8px" onclick="closeForgot()">Cancel</button></div></div>
+<div class="modal" id="catModal"><div class="modalBox"><h2>🏷️ Edit Category</h2><p>Product: <b id="catModalProd"></b></p><p>Current Category: <b id="catModalCurrent"></b></p><label>New Category</label><select id="catModalSelect"><option value="Groceries">Groceries</option><option value="Foodstuffs">Foodstuffs</option><option value="Utensils">Utensils</option><option value="Snacks">Snacks</option><option value="Others">Others</option></select><input id="catModalCustom" placeholder="Or type new category name e.g. Drinks"><button class="btn purple" onclick="saveCategory()">💾 Save Category</button><button class="btn" style="background:#64748B;margin-top:8px" onclick="closeCatModal()">Cancel</button></div></div>
+
+<script>
+var PRODUCTS = [
+  {id:1,name:"Cooking Oil 1L",cat:"Groceries",unit:"pieces",buy:350,sell:420,qty:12,low:3},
+  {id:2,name:"Soap Bar",cat:"Groceries",unit:"pieces",buy:90,sell:130,qty:20,low:5},
+  {id:3,name:"Detergent Powder 1kg",cat:"Groceries",unit:"packets",buy:220,sell:280,qty:15,low:3},
+  {id:4,name:"Toothpaste",cat:"Groceries",unit:"pieces",buy:150,sell:200,qty:18,low:5},
+  {id:5,name:"Salt 1kg",cat:"Groceries",unit:"packets",buy:80,sell:110,qty:30,low:10},
+  {id:6,name:"Sugar 1kg",cat:"Foodstuffs",unit:"kg",buy:150,sell:180,qty:25,low:5},
+  {id:7,name:"Rice 1kg",cat:"Foodstuffs",unit:"kg",buy:160,sell:200,qty:18,low:5},
+  {id:8,name:"Maize Flour 2kg",cat:"Foodstuffs",unit:"bags",buy:240,sell:290,qty:10,low:2},
+  {id:9,name:"Wheat Flour 2kg",cat:"Foodstuffs",unit:"bags",buy:260,sell:310,qty:8,low:2},
+  {id:10,name:"Beans 1kg",cat:"Foodstuffs",unit:"kg",buy:180,sell:220,qty:14,low:3},
+  {id:11,name:"Sufuria Large",cat:"Utensils",unit:"pieces",buy:800,sell:1100,qty:6,low:2},
+  {id:12,name:"Plate Set",cat:"Utensils",unit:"pieces",buy:400,sell:550,qty:9,low:2},
+  {id:13,name:"Cup Set",cat:"Utensils",unit:"pieces",buy:300,sell:420,qty:11,low:2},
+  {id:14,name:"Knife Set",cat:"Utensils",unit:"pieces",buy:250,sell:350,qty:7,low:2},
+  {id:15,name:"Bucket 20L",cat:"Utensils",unit:"pieces",buy:350,sell:480,qty:10,low:3},
+  {id:16,name:"Biscuits",cat:"Snacks",unit:"packets",buy:40,sell:60,qty:30,low:10},
+  {id:17,name:"Bread",cat:"Snacks",unit:"packets",buy:60,sell:80,qty:20,low:5},
+  {id:18,name:"Soda 500ml",cat:"Snacks",unit:"pieces",buy:55,sell:80,qty:24,low:5},
+  {id:19,name:"Crisps",cat:"Snacks",unit:"packets",buy:30,sell:50,qty:28,low:10},
+  {id:20,name:"Chocolate",cat:"Snacks",unit:"pieces",buy:70,sell:100,qty:16,low:5},
+  {id:21,name:"Torch Battery",cat:"Others",unit:"pieces",buy:50,sell:80,qty:22,low:5},
+  {id:22,name:"Matches Box",cat:"Others",unit:"boxes",buy:20,sell:35,qty:40,low:10},
+  {id:23,name:"Candle",cat:"Others",unit:"pieces",buy:30,sell:50,qty:25,low:5},
+  {id:24,name:"Exercise Book",cat:"Others",unit:"pieces",buy:45,sell:65,qty:35,low:10},
+  {id:25,name:"Pen",cat:"Others",unit:"pieces",buy:15,sell:30,qty:50,low:10}
+];
+var sales = [];
+var expenses = [{id:1,name:"Transport",amt:500,date:todayStr()}];
+var debts = [{id:1,type:"debtor",name:"Mama Njoroge",amt:900,date:todayStr(),note:"2kg Sugar",status:"Unpaid"}];
+var users = [
+  {name:"Shop Owner - Admin",phone:"0712345678",pass:"1234",role:"admin"},
+  {name:"Mary Wanjiru",phone:"0712345678",pass:"1234",role:"operator"},
+  {name:"Kevin Otieno",phone:"0701234567",pass:"1234",role:"operator"}
+];
+var shopName = "BARAKA SHOP";
+var adminPhone = "0712345678";
+var currentUser = null;
+var lastSale = null;
+var historyStack = ["dash"];
+var curLang = "en";
+var catEditId = null;
+
+// ===== ADMIN CONTROLS OPERATOR PERMISSIONS =====
+// Default: Operator can Sell + Edit Category only. Admin must turn ON the rest.
+var operatorPerms = {
+  sell: true,
+  editCategory: true,
+  editPrice: false,
+  addStock: false,
+  addProduct: false,
+  deleteProduct: false,
+  viewCost: false,
+  viewProfit: false,
+  viewExpenses: false,
+  viewDebts: false,
+  viewReports: false,
+  backup: false
+};
+// Load saved permissions if Admin saved before
+try{
+  var savedPerms = JSON.parse(localStorage.getItem("barakaPerms")||"null");
+  if(savedPerms){ for(var k in savedPerms){ if(operatorPerms.hasOwnProperty(k)) operatorPerms[k]=savedPerms[k]; } }
+}catch(e){}
+function savePerms(){ try{ localStorage.setItem("barakaPerms",JSON.stringify(operatorPerms)); }catch(e){} }
+function canOperator(key){ if(!isOperator()) return true; return operatorPerms[key]===true; }
+function canViewCost(){ if(!isOperator()) return true; return operatorPerms.viewCost; }
+function canViewProfit(){ if(!isOperator()) return true; return operatorPerms.viewProfit; }
+
+var PERM_DEFS = [
+  {key:"editCategory", title:"🏷️ Edit Category", desc:"Operator can change product category"},
+  {key:"editPrice", title:"💰 Edit Price", desc:"Operator can change Buy and Sell price"},
+  {key:"addStock", title:"📦 Add Stock", desc:"Operator can add stock quantity"},
+  {key:"addProduct", title:"➕ Add Product", desc:"Operator can add new product"},
+  {key:"deleteProduct", title:"🗑️ Delete Product", desc:"Operator can delete product"},
+  {key:"viewCost", title:"👁️ View Cost / Buying Price", desc:"Operator can see Buying Price and Stock Cost"},
+  {key:"viewProfit", title:"📈 View Profit", desc:"Operator can see Profit and Reports"},
+  {key:"viewExpenses", title:"💸 View Expenses", desc:"Operator can see Expenses page"},
+  {key:"viewDebts", title:"📒 View Debts", desc:"Operator can see Debts page"},
+  {key:"viewReports", title:"📊 View Reports", desc:"Operator can see Reports page"},
+  {key:"backup", title:"💾 Backup / Export", desc:"Operator can export backup"}
+];
+function renderPermList(){
+  var el=document.getElementById("permList");
+  if(!el) return;
+  var h="";
+  for(var i=0;i<PERM_DEFS.length;i++){
+    var d=PERM_DEFS[i];
+    var on=operatorPerms[d.key]?"on":"";
+    h+="<div class='permRow'><div><b>"+d.title+"</b><br><span>"+d.desc+"</span></div><button class='switch "+on+"' onclick='togglePerm(\""+d.key+"\")'><span class='switchKnob'></span></button></div>";
+  }
+  el.innerHTML=h;
+}
+function togglePerm(key){
+  if(!isAdmin()) return alert("Only ADMIN can change permissions!");
+  operatorPerms[key]=!operatorPerms[key];
+  savePerms();
+  renderPermList();
+  render();
+  showToast("✅ Permission Updated: "+key+" = "+(operatorPerms[key]?"ALLOWED":"BLOCKED"));
+}
+function allowAllPerms(){
+  if(!isAdmin()) return alert("Only ADMIN!");
+  for(var k in operatorPerms) operatorPerms[k]=true;
+  savePerms(); renderPermList(); render(); showToast("✅ Operator Can Now Edit Anything!");
+}
+function blockAllPerms(){
+  if(!isAdmin()) return alert("Only ADMIN!");
+  for(var k in operatorPerms) operatorPerms[k]=false;
+  operatorPerms.sell=true; operatorPerms.editCategory=true;
+  savePerms(); renderPermList(); render(); showToast("✅ Operator Blocked - Sell + Edit Category Only");
+}
+
+try{ var saved = JSON.parse(localStorage.getItem("barakaSales")||"[]"); if(saved.length>0) sales = saved; }catch(e){}
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+document.getElementById("today").innerText = todayStr();
+document.getElementById("sDate").value = todayStr();
+document.getElementById("eDate").value = todayStr();
+document.getElementById("dDate").value = todayStr();
+document.getElementById("repDate").value = todayStr();
+function toggleLang(){
+  if(curLang==="en"){
+    curLang="sw";
+    document.getElementById("langBtn").innerText="🌐 EN - English";
+    document.getElementById("navHome").innerText="Nyumbani";
+    document.getElementById("navDash").innerText="Dashibodi";
+    document.getElementById("navSales").innerText="Mauzo";
+    document.getElementById("navStock").innerText="Bidhaa";
+    document.getElementById("navExp").innerText="Matumizi";
+    document.getElementById("navDebt").innerText="Madeni";
+    document.getElementById("navRep").innerText="Ripoti";
+    document.getElementById("navAdmin").innerText="Admin";
+    document.getElementById("logoutBtn").innerText="Toka";
+    document.getElementById("prodTitle").innerText="Orodha ya Bidhaa";
+    document.getElementById("card1Title").innerText="JUMLA YA BEI YA KUUZIA";
+    document.getElementById("card2Title").innerText="JUMLA YA MAUZO";
+    document.getElementById("card3Title").innerText="FAIDA YA LEO";
+    document.getElementById("card4Title").innerText="BIDHAA ZINAZOISHA";
+    document.getElementById("opWelcome").innerText="👋 Karibu! Uko Kazini";
+    document.getElementById("opSub").innerText="Kazi yako ni kuuza. Admin anaamua nini kingine unaweza kubadilisha.";
+    document.getElementById("opSellBtn").innerText="UZA SASA";
+    document.getElementById("opTodayLabel").innerText="Mauzo Yangu Leo:";
+    document.getElementById("opItemsLabel").innerText="Bidhaa:";
+    document.getElementById("opCard1").innerText="MAUZO YANGU YA LEO";
+    document.getElementById("opCard2").innerText="BIDHAA DUKANI";
+    document.getElementById("dailyTitle").innerText="Leo / Wiki / Mwezi";
+    document.getElementById("prodHint").innerText="Admin anaamua nini Operator anaweza kubadilisha.";
+  } else {
+    curLang="en";
+    document.getElementById("langBtn").innerText="🌐 SW - Kiswahili";
+    document.getElementById("navHome").innerText="Home";
+    document.getElementById("navDash").innerText="Dashboard";
+    document.getElementById("navSales").innerText="Sales";
+    document.getElementById("navStock").innerText="Stock";
+    document.getElementById("navExp").innerText="Expenses";
+    document.getElementById("navDebt").innerText="Debts";
+    document.getElementById("navRep").innerText="Reports";
+    document.getElementById("navAdmin").innerText="Admin Panel";
+    document.getElementById("logoutBtn").innerText="Logout";
+    document.getElementById("prodTitle").innerText="Products List";
+    document.getElementById("card1Title").innerText="TOTAL SELLING PRICE OF SHOP";
+    document.getElementById("card2Title").innerText="TOTAL SALES VALUE";
+    document.getElementById("card3Title").innerText="TODAY NET PROFIT";
+    document.getElementById("card4Title").innerText="LOW STOCK";
+    document.getElementById("opWelcome").innerText="👋 Welcome! You Are On Duty";
+    document.getElementById("opSub").innerText="Your job is to sell. Admin decides what else you can edit.";
+    document.getElementById("opSellBtn").innerText="SELL NOW";
+    document.getElementById("opTodayLabel").innerText="My Sales Today:";
+    document.getElementById("opItemsLabel").innerText="Items:";
+    document.getElementById("opCard1").innerText="MY SALES TODAY";
+    document.getElementById("opCard2").innerText="PRODUCTS IN SHOP";
+    document.getElementById("dailyTitle").innerText="Daily / Weekly / Monthly";
+    document.getElementById("prodHint").innerText="Admin decides what Operator can edit.";
+  }
+}
+function showPage(id){
+  if(isOperator()){
+    if(id==="exp" && !operatorPerms.viewExpenses){ alert("Admin has blocked you from Expenses!"); return; }
+    if(id==="debt" && !operatorPerms.viewDebts){ alert("Admin has blocked you from Debts!"); return; }
+    if(id==="reports" && !operatorPerms.viewReports && !operatorPerms.viewProfit){ alert("Admin has blocked you from Reports!"); return; }
+    if(id==="admin"){ alert("Admin only!"); return; }
+  }
+  var pages = document.querySelectorAll(".page");
+  for(var i=0;i<pages.length;i++) pages[i].classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+  var btns = document.querySelectorAll("#mainNav button[data-page]");
+  for(var j=0;j<btns.length;j++) btns[j].classList.remove("active");
+  var ab = document.querySelector('#mainNav button[data-page="'+id+'"]');
+  if(ab) ab.classList.add("active");
+  if(historyStack[historyStack.length-1]!==id) historyStack.push(id);
+  window.scrollTo(0,0);
+}
+function goBack(){
+  if(historyStack.length>1){ historyStack.pop(); var prev=historyStack[historyStack.length-1]; var pages=document.querySelectorAll(".page"); for(var i=0;i<pages.length;i++) pages[i].classList.add("hidden"); document.getElementById(prev).classList.remove("hidden"); }
+  else showPage("dash");
+}
+function isOperator(){ return currentUser && currentUser.role==="operator"; }
+function isAdmin(){ return currentUser && currentUser.role==="admin"; }
+function applyRoleView(){
+  var adminEls = document.querySelectorAll(".admin-only");
+  if(isOperator()){
+    // Hide admin-only sections UNLESS Admin allowed Operator to see them
+    for(var i=0;i<adminEls.length;i++){
+      var el=adminEls[i];
+      // Check if this section is Expenses/Debts/Reports and Operator is allowed
+      if(el.classList.contains("perm-expenses") && operatorPerms.viewExpenses){ el.style.display=""; continue; }
+      if(el.classList.contains("perm-debts") && operatorPerms.viewDebts){ el.style.display=""; continue; }
+      if(el.classList.contains("perm-reports") && operatorPerms.viewReports){ el.style.display=""; continue; }
+      if(el.classList.contains("perm-addProduct") && operatorPerms.addProduct){ el.style.display=""; continue; }
+      // Admin Panel itself is always hidden for Operator
+      if(el.id==="admin" || el.id==="adminTab"){ el.style.display="none"; continue; }
+      // For other admin-only: if it is nav button for Expenses etc, handle separately
+      if(el.classList.contains("perm-expenses") || el.classList.contains("perm-debts") || el.classList.contains("perm-reports")){
+        el.style.display="none"; continue;
+      }
+      // Add Product section in Stock - hide if not allowed
+      if(el.classList.contains("perm-addProduct")){ el.style.display="none"; continue; }
+      // Other admin-only like adminGrid, adminCards - hide unless viewProfit/viewCost
+      if(el.id==="adminCards" || el.id==="adminGrid"){ 
+        if(operatorPerms.viewProfit || operatorPerms.viewCost) el.style.display="grid";
+        else el.style.display="none";
+        continue;
+      }
+      el.style.display="none";
+    }
+    document.getElementById("operatorHero").style.display="block";
+    document.getElementById("operatorCards").style.display="block";
+    // Show profit cards for Operator only if Admin allowed
+    if(operatorPerms.viewProfit || operatorPerms.viewCost) document.getElementById("operatorProfitCards").style.display="block";
+    else document.getElementById("operatorProfitCards").style.display="none";
+    // Category section: show only if allowed
+    if(operatorPerms.editCategory) document.getElementById("catManageSection").style.display="block";
+    else document.getElementById("catManageSection").style.display="none";
+  } else {
+    for(var j=0;j<adminEls.length;j++) adminEls[j].style.display="";
+    document.getElementById("operatorHero").style.display="none";
+    document.getElementById("operatorCards").style.display="none";
+    document.getElementById("operatorProfitCards").style.display="none";
+    document.getElementById("adminCards").style.display="grid";
+    document.getElementById("adminGrid").style.display="grid";
+    document.getElementById("catManageSection").style.display="block";
+    var navBtns = document.querySelectorAll("#mainNav .admin-only");
+    for(var k=0;k<navBtns.length;k++) navBtns[k].style.display="";
+  }
+  // Operator permissions info text
+  var info=document.getElementById("opPermsInfo");
+  if(info && isOperator()){
+    var allowed=[];
+    if(operatorPerms.editCategory) allowed.push("Edit Category");
+    if(operatorPerms.editPrice) allowed.push("Edit Price");
+    if(operatorPerms.addStock) allowed.push("Add Stock");
+    if(operatorPerms.addProduct) allowed.push("Add Product");
+    if(operatorPerms.deleteProduct) allowed.push("Delete Product");
+    if(operatorPerms.viewCost) allowed.push("View Cost");
+    if(operatorPerms.viewProfit) allowed.push("View Profit");
+    if(operatorPerms.viewExpenses) allowed.push("View Expenses");
+    if(operatorPerms.viewDebts) allowed.push("View Debts");
+    if(operatorPerms.viewReports) allowed.push("View Reports");
+    if(operatorPerms.backup) allowed.push("Backup");
+    info.innerText="✅ Admin Allowed You To: Sell + " + (allowed.length?allowed.join(", "):"Nothing else");
+  }
+}
+function showToast(m){ var t=document.getElementById("toast"); t.innerText=m; t.style.display="block"; setTimeout(function(){ t.style.display="none"; },3000); }
+function normalizeContact(p){ var n=String(p).replace(/\D/g,""); if(n.indexOf("254")===0) n="0"+n.slice(3); return n; }
+function updateLoginHint(){
+  var role=document.getElementById("loginRole").value;
+  if(role==="admin"){ document.getElementById("userField").style.display="none"; document.getElementById("forgotArea").style.display="block"; document.getElementById("operatorHelp").style.display="none"; document.getElementById("loginTitle").innerText="SHOP ADMIN LOGIN - Password Only"; }
+  else { document.getElementById("userField").style.display="block"; document.getElementById("forgotArea").style.display="none"; document.getElementById("operatorHelp").style.display="block"; document.getElementById("loginTitle").innerText="OPERATOR LOGIN - Use Contact"; }
+}
+function doLogin(){
+  var role=document.getElementById("loginRole").value;
+  var u=document.getElementById("loginUser").value.trim();
+  var p=document.getElementById("loginPass").value;
+  var found=null;
+  if(role==="admin"){ for(var i=0;i<users.length;i++){ if(users[i].role==="admin" && users[i].pass===p) found=users[i]; } }
+  else { var norm=normalizeContact(u); for(var j=0;j<users.length;j++){ if(users[j].role==="operator" && normalizeContact(users[j].phone)===norm && users[j].pass===p) found=users[j]; } }
+  if(!found){ document.getElementById("loginErr").style.display="block"; return; }
+  currentUser=found;
+  document.getElementById("login").style.display="none";
+  document.getElementById("who").innerText=found.role.toUpperCase()+" : "+found.name+" - "+shopName;
+  applyRoleView();
+  showToast("✅ Welcome "+found.name);
+  render();
+}
+function doLogout(){ location.reload(); }
+function updateTotal(){
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==document.getElementById("sProd").value) p=PRODUCTS[i]; }
+  var qty=parseFloat(document.getElementById("sQty").value)||0;
+  var price=parseFloat(document.getElementById("sPrice").value)||(p?p.sell:0);
+  var unit=document.getElementById("sUnit").value;
+  var total=qty*price; if(unit==="grams" && p && p.unit==="kg") total=(qty/1000)*price;
+  document.getElementById("liveTotal").innerText="Ksh "+total.toLocaleString();
+  document.getElementById("liveDetail").innerText=p ? p.name+" - "+qty+" "+unit+" x Ksh "+price : "Select product and qty";
+}
+function forgotPass(e){ e.preventDefault(); document.getElementById("forgotModal").style.display="flex"; }
+function closeForgot(){ document.getElementById("forgotModal").style.display="none"; }
+function resetAdminPass(){
+  var phone=normalizeContact(document.getElementById("forgotPhone").value.trim());
+  var np=document.getElementById("forgotNewPass").value.trim();
+  if(!phone||!np) return alert("Enter phone and new password");
+  if(normalizeContact(adminPhone)!==phone) return alert("Phone does not match! Try 0712345678");
+  users[0].pass=np; alert("Password Reset! Login now"); closeForgot();
+}
+function exportBackup(){
+  if(isOperator() && !operatorPerms.backup) return alert("Admin has blocked Backup for Operator!");
+  var data={shop:shopName,products:PRODUCTS,sales:sales,expenses:expenses,debts:debts,users:users,perms:operatorPerms};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=shopName+"-BACKUP-"+todayStr()+".json"; a.click(); showToast("✅ Backup Downloaded!");
+}
+function backupEmail(){ if(isOperator() && !operatorPerms.backup) return alert("Admin blocked Backup!"); exportBackup(); window.open("mailto:?subject=BACKUP - "+shopName,"_blank"); }
+function backupDrive(){ if(isOperator() && !operatorPerms.backup) return alert("Admin blocked Backup!"); exportBackup(); window.open("https://drive.google.com/drive/my-drive","_blank"); }
+function importBackup(e){
+  var f=e.target.files[0]; if(!f) return; var r=new FileReader();
+  r.onload=function(){ try{ var d=JSON.parse(r.result); if(d.sales) sales=d.sales; if(d.expenses) expenses=d.expenses; if(d.debts) debts=d.debts; if(d.perms) operatorPerms=d.perms; saveSales(); savePerms(); render(); alert("Backup Restored!"); }catch(err){ alert("Invalid file"); } };
+  r.readAsText(f);
+}
+function saveSales(){ try{ localStorage.setItem("barakaSales",JSON.stringify(sales)); }catch(e){} }
+function openCatModal(id){
+  if(isOperator() && !operatorPerms.editCategory) return alert("Admin has blocked Edit Category for you!");
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==id) p=PRODUCTS[i]; }
+  if(!p) return;
+  catEditId=id;
+  document.getElementById("catModalProd").innerText=p.name;
+  document.getElementById("catModalCurrent").innerText=p.cat;
+  document.getElementById("catModalSelect").value=p.cat;
+  document.getElementById("catModalCustom").value="";
+  document.getElementById("catModal").style.display="flex";
+}
+function closeCatModal(){ document.getElementById("catModal").style.display="none"; catEditId=null; }
+function saveCategory(){
+  if(isOperator() && !operatorPerms.editCategory) return alert("Admin blocked Edit Category!");
+  if(catEditId===null) return;
+  var custom=document.getElementById("catModalCustom").value.trim();
+  var newCat=custom ? custom : document.getElementById("catModalSelect").value;
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==catEditId) p=PRODUCTS[i]; }
+  if(p){
+    var oldCat=p.cat;
+    p.cat=newCat;
+    refreshCategoryDropdowns();
+    closeCatModal();
+    render();
+    showToast("✅ Category Changed: "+p.name+" : "+oldCat+" → "+newCat);
+  }
+}
+function refreshCategoryDropdowns(){
+  var cats=[];
+  for(var i=0;i<PRODUCTS.length;i++){ if(cats.indexOf(PRODUCTS[i].cat)===-1) cats.push(PRODUCTS[i].cat); }
+  var ids=["filterCatDash","filterCat","filterCatAdmin","catFilter"];
+  for(var j=0;j<ids.length;j++){
+    var sel=document.getElementById(ids[j]); if(!sel) continue;
+    var cur=sel.value;
+    var html="<option value='All'>All Categories</option>";
+    for(var k=0;k<cats.length;k++) html+="<option value='"+cats[k]+"'>"+cats[k]+"</option>";
+    sel.innerHTML=html;
+    var found=false; for(var m=0;m<cats.length;m++){ if(cats[m]===cur) found=true; }
+    sel.value=found?cur:"All";
+  }
+  var pc=document.getElementById("pCat"); if(pc){ var curP=pc.value; var hp=""; for(var n=0;n<cats.length;n++) hp+="<option value='"+cats[n]+"'>"+cats[n]+"</option>"; pc.innerHTML=hp; pc.value=curP; }
+}
+function quickChangeCategory(id, newCat){
+  if(isOperator() && !operatorPerms.editCategory) return alert("Admin blocked Edit Category!");
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==id) p=PRODUCTS[i]; }
+  if(!p || !newCat) return;
+  p.cat=newCat;
+  refreshCategoryDropdowns();
+  render();
+  showToast("✅ Category Changed: "+p.name+" → "+newCat);
+}
+function addProduct(){
+  if(isOperator() && !operatorPerms.addProduct) return alert("Admin has blocked Add Product for you!");
+  if(!isAdmin() && !isOperator()) return alert("Only ADMIN!");
+  var name=document.getElementById("pName").value.trim();
+  var buy=parseFloat(document.getElementById("pBuy").value);
+  var sell=parseFloat(document.getElementById("pSell").value);
+  if(!name||!buy||!sell) return alert("Fill all");
+  PRODUCTS.push({id:Date.now(),name:name,cat:document.getElementById("pCat").value,unit:document.getElementById("pUnit").value,buy:buy,sell:sell,qty:parseFloat(document.getElementById("pQty").value)||0,low:parseFloat(document.getElementById("pLow").value)||5});
+  document.getElementById("pName").value=""; document.getElementById("pBuy").value=""; document.getElementById("pSell").value=""; document.getElementById("pQty").value=""; document.getElementById("pLow").value="";
+  refreshCategoryDropdowns();
+  render(); showToast("✅ Product Added!");
+}
+function editPrice(id){
+  if(isOperator() && !operatorPerms.editPrice) return alert("Admin has blocked Edit Price for you!");
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==id) p=PRODUCTS[i]; }
+  var nb=prompt("New BUYING Price for "+p.name+":",p.buy); if(nb===null) return;
+  var ns=prompt("New SELLING Price for "+p.name+":",p.sell); if(ns===null) return;
+  p.buy=parseFloat(nb)||p.buy; p.sell=parseFloat(ns)||p.sell; render(); showToast("✅ Price Changed!");
+}
+function addStock(id){
+  if(isOperator() && !operatorPerms.addStock) return alert("Admin has blocked Add Stock for you!");
+  var q=prompt("Add how much?"); if(!q) return;
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==id) p=PRODUCTS[i]; }
+  p.qty+=parseFloat(q); render();
+}
+function delProd(id){
+  if(isOperator() && !operatorPerms.deleteProduct) return alert("Admin has blocked Delete Product for you!");
+  if(confirm("Delete?")){ var np=[]; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id!=id) np.push(PRODUCTS[i]); } PRODUCTS=np; render(); }
+}
+function fillPrice(){
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==document.getElementById("sProd").value) p=PRODUCTS[i]; }
+  if(p){ document.getElementById("sPrice").value=p.sell; document.getElementById("sUnit").value=p.unit; updateTotal(); }
+}
+function addSale(){
+  if(!document.getElementById("sProd").value) return alert("Select Product first!");
+  if(!document.getElementById("sQty").value || parseFloat(document.getElementById("sQty").value)<=0) return alert("Enter Qty!");
+  var p=null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id==document.getElementById("sProd").value) p=PRODUCTS[i]; }
+  var qty=parseFloat(document.getElementById("sQty").value); var unit=document.getElementById("sUnit").value;
+  var qInStock=qty; if(unit==="grams" && p.unit==="kg") qInStock=qty/1000; if(unit==="kg" && p.unit==="grams") qInStock=qty*1000;
+  if(qInStock>p.qty) return alert("Not enough stock! Available: "+p.qty+" "+p.unit);
+  var price=parseFloat(document.getElementById("sPrice").value)||p.sell; var total=qty*price; if(unit==="grams" && p.unit==="kg") total=(qty/1000)*p.sell;
+  p.qty-=qInStock;
+  var seller=currentUser?currentUser.name:"Unknown";
+  var sale={id:Date.now(),prod:p.name,qty:qty,unit:unit,price:price,total:total,pay:document.getElementById("sPay").value,cust:document.getElementById("sCust").value.trim()||"Walk-in",phone:document.getElementById("sPhone").value.trim(),date:document.getElementById("sDate").value||todayStr(),op:seller,buy:p.buy};
+  sales.push(sale); lastSale=sale;
+  if(document.getElementById("sPay").value==="Debt" && document.getElementById("sCust").value.trim()) debts.push({id:Date.now(),type:"debtor",name:document.getElementById("sCust").value.trim(),amt:total,date:sale.date,note:qty+" "+unit+" "+p.name,status:"Unpaid"});
+  saveSales(); showToast("✅ SAVED! Sale Ksh "+total.toLocaleString());
+  document.getElementById("sQty").value=""; document.getElementById("sCust").value=""; document.getElementById("sPhone").value=""; document.getElementById("liveTotal").innerText="Ksh 0"; render();
+  if(document.getElementById("needReceipt").checked) setTimeout(function(){ showReceipt(sale); },500);
+}
+function addExpense(){
+  if(!document.getElementById("eName").value.trim()||!document.getElementById("eAmt").value) return alert("Fill");
+  expenses.push({id:Date.now(),name:document.getElementById("eName").value.trim(),amt:parseFloat(document.getElementById("eAmt").value),date:document.getElementById("eDate").value||todayStr()});
+  document.getElementById("eName").value=""; document.getElementById("eAmt").value=""; render();
+}
+function addDebt(){
+  if(!document.getElementById("dName").value.trim()||!document.getElementById("dAmt").value) return alert("Fill");
+  debts.push({id:Date.now(),type:document.getElementById("dType").value,name:document.getElementById("dName").value.trim(),amt:parseFloat(document.getElementById("dAmt").value),date:document.getElementById("dDate").value||todayStr(),note:document.getElementById("dNote").value,status:"Unpaid"});
+  document.getElementById("dName").value=""; document.getElementById("dAmt").value=""; document.getElementById("dNote").value=""; render();
+}
+function payDebt(id){ for(var i=0;i<debts.length;i++){ if(debts[i].id==id) debts[i].status=debts[i].status==="Paid"?"Unpaid":"Paid"; } render(); }
+function delItem(type,id){
+  if(!confirm("Delete?")) return;
+  if(type==="sales"){ var a=[]; for(var i=0;i<sales.length;i++){ if(sales[i].id!=id) a.push(sales[i]); } sales=a; saveSales(); }
+  if(type==="expenses"){ var b=[]; for(var j=0;j<expenses.length;j++){ if(expenses[j].id!=id) b.push(expenses[j]); } expenses=b; }
+  if(type==="debts"){ var c=[]; for(var k=0;k<debts.length;k++){ if(debts[k].id!=id) c.push(debts[k]); } debts=c; }
+  render();
+}
+function changeAdminPass(){
+  if(!isAdmin()) return alert("Only ADMIN!");
+  var ph=document.getElementById("adminPhone").value.trim();
+  if(ph) adminPhone=normalizeContact(ph);
+  var np=document.getElementById("newAdminPass").value.trim();
+  if(np) users[0].pass=np;
+  document.getElementById("newAdminPass").value=""; render(); alert("Admin Saved!");
+}
+function addOperator(){
+  if(!isAdmin()) return alert("Only ADMIN!");
+  var name=document.getElementById("opName").value.trim();
+  var ph=document.getElementById("opPhone").value.trim();
+  var pw=document.getElementById("opPass").value;
+  if(!name||!ph||!pw) return alert("Fill Name, Contact, Password");
+  var phone=normalizeContact(ph);
+  for(var i=0;i<users.length;i++){ if(normalizeContact(users[i].phone)===phone) return alert("Contact exists!"); }
+  users.push({name:name,phone:phone,pass:pw,role:"operator"});
+  document.getElementById("opName").value=""; document.getElementById("opPhone").value=""; document.getElementById("opPass").value=""; render(); showToast("✅ Operator Added!");
+}
+function delOperator(phone){
+  if(!isAdmin()) return;
+  if(confirm("Remove operator?")){ var nu=[]; for(var i=0;i<users.length;i++){ if(normalizeContact(users[i].phone)!==normalizeContact(phone)) nu.push(users[i]); } users=nu; render(); }
+}
+function saveShop(){
+  var n=document.getElementById("shopName").value.trim();
+  if(n) shopName=n;
+  if(currentUser) document.getElementById("who").innerText=currentUser.role.toUpperCase()+" : "+currentUser.name+" - "+shopName;
+  render();
+}
+function clearAll(){ if(!isAdmin()) return; if(confirm("Clear All?")){ localStorage.clear(); location.reload(); } }
+function buildReceiptText(s){ return "*"+shopName+"*\nRECEIPT #"+s.id+"\nDate: "+s.date+"\nServed by: "+s.op+"\nCustomer: "+s.cust+"\n"+s.prod+"\n"+s.qty+" "+s.unit+" x Ksh "+s.price+" = Ksh "+s.total+"\nTOTAL: Ksh "+s.total+"\nPayment: "+s.pay+"\nThank you!"; }
+function showReceipt(s){ lastSale=s; document.getElementById("receiptContent").innerHTML="<div style='text-align:center'><h3>"+shopName+"</h3><p>RECEIPT #"+s.id+"<br>Date: "+s.date+"<br><b>Served by: "+s.op+"</b><br>Customer: "+s.cust+"</p></div><hr><p><b>"+s.prod+"</b><br>"+s.qty+" "+s.unit+" x Ksh "+s.price+" = <b>Ksh "+s.total+"</b></p><hr><p><b>TOTAL: Ksh "+s.total+"</b><br>Payment: "+s.pay+"</p><hr><p style='text-align:center'>Thank you!</p>"; document.getElementById("receiptPhone").value=s.phone||""; document.getElementById("receiptModal").style.display="flex"; }
+function closeReceipt(){ document.getElementById("receiptModal").style.display="none"; }
+function sendReceiptWhatsApp(){
+  if(!lastSale) return alert("No receipt");
+  var ph=document.getElementById("receiptPhone").value.trim(); if(!ph) return alert("Enter Customer WhatsApp");
+  var n=ph.replace(/\D/g,""); if(n.indexOf("0")===0) n="254"+n.slice(1);
+  window.open("https://wa.me/"+n+"?text="+encodeURIComponent(buildReceiptText(lastSale)),"_blank");
+}
+function printReceipt(){
+  if(!lastSale) return alert("No receipt");
+  var s=lastSale; var w=window.open("","_blank","width=400,height=600");
+  w.document.write("<html><body style='font-family:monospace;padding:20px'><h2 style='text-align:center'>"+shopName+"</h2><p style='text-align:center'>RECEIPT #"+s.id+"<br>Date: "+s.date+"<br>Served by: "+s.op+"<br>Customer: "+s.cust+"</p><hr><p><b>"+s.prod+"</b><br>"+s.qty+" "+s.unit+" x Ksh "+s.price+" = <b>Ksh "+s.total+"</b></p><hr><p><b>TOTAL: Ksh "+s.total+"</b><br>Payment: "+s.pay+"</p><hr><p style='text-align:center'>Thank you!</p><button onclick='window.print()' style='width:100%;padding:12px;background:#6D28D9;color:white;border:0;border-radius:8px'>PRINT NOW</button></body></html>");
+  w.document.close(); setTimeout(function(){ w.print(); },500);
+}
+function resendReceipt(id){ for(var i=0;i<sales.length;i++){ if(sales[i].id==id) showReceipt(sales[i]); } }
+function profitOf(list){ var g=0; for(var i=0;i<list.length;i++){ var c=list[i].buy; if(list[i].unit==="grams") c=list[i].buy/1000; g+=list[i].total-(c*list[i].qty); } return g; }
+function getWeekStart(d){ var dt=new Date(d); var day=dt.getDay(); var diff=dt.getDate()-day+(day===0?-6:1); return new Date(dt.setDate(diff)).toISOString().slice(0,10); }
+function buildRow(p){
+  var val=p.qty*p.sell; var isLow=p.qty<=p.low;
+  var bs=""; var act="";
+  // Buy/Sell column: Operator sees Buy only if Admin allowed View Cost
+  if(isOperator()){
+    bs=canViewCost() ? "Buy: "+p.buy+"<br>Sell: <b>"+p.sell+"</b>" : "Sell: <b>"+p.sell+"</b>";
+    act="<button class='btn green' style='width:auto;padding:6px 10px' onclick='quickSell("+p.id+")'>🛒 Sell This</button> ";
+    if(operatorPerms.editCategory) act+="<button class='btn purple' style='width:auto;padding:6px 10px;background:#9333EA;color:white;border:0;border-radius:6px;cursor:pointer' onclick='openCatModal("+p.id+")'>🏷️ Edit Category</button> ";
+    if(operatorPerms.editPrice) act+="<button class='btn blue' style='width:auto;padding:6px 10px' onclick='editPrice("+p.id+")'>Edit Price</button> ";
+    if(operatorPerms.addStock) act+="<button class='btn green' style='width:auto;padding:6px 10px' onclick='addStock("+p.id+")'>+ Stock</button> ";
+    if(operatorPerms.deleteProduct) act+="<button class='btn red' onclick='delProd("+p.id+")'>Delete</button> ";
+  } else {
+    bs="Buy: "+p.buy+"<br>Sell: <b>"+p.sell+"</b>";
+    act="<button class='btn blue' style='width:auto;padding:6px 10px' onclick='editPrice("+p.id+")'>Edit Price</button> <button class='btn purple' style='width:auto;padding:6px 10px;background:#9333EA;color:white;border:0;border-radius:6px;cursor:pointer' onclick='openCatModal("+p.id+")'>🏷️ Edit Category</button> <button class='btn green' style='width:auto;padding:6px 10px' onclick='addStock("+p.id+")'>+ Stock</button> <button class='btn red' onclick='delProd("+p.id+")'>Delete</button>";
+  }
+  var badge=isLow?'<span class="badge low">LOW!</span>':'<span class="badge ok">OK</span>';
+  return "<tr><td><b>"+p.name+"</b><br><span class='badge cat'>"+p.cat+"</span></td><td>"+p.unit+"<br><b>"+p.qty+"</b> "+badge+"</td><td>"+bs+"</td><td>Ksh "+val.toLocaleString()+"</td><td>"+act+"</td></tr>";
+}
+function quickSell(id){ showPage("sales"); setTimeout(function(){ document.getElementById("sProd").value=id; fillPrice(); document.getElementById("sQty").focus(); },300); }
+function render(){
+  renderPermList();
+  applyRoleView();
+  document.getElementById("debugCount").innerText = PRODUCTS.length;
+  document.getElementById("prodCountDash").innerText = PRODUCTS.length;
+  document.getElementById("dProd").innerText = PRODUCTS.length;
+  var sp=document.getElementById("sProd"); var cur=sp.value;
+  var opts="<option value=''>-- Select --</option>";
+  for(var i=0;i<PRODUCTS.length;i++) opts+="<option value='"+PRODUCTS[i].id+"'>"+PRODUCTS[i].name+" - Ksh "+PRODUCTS[i].sell+" / "+PRODUCTS[i].unit+" (Stock: "+PRODUCTS[i].qty+")</option>";
+  sp.innerHTML=opts; sp.value=cur;
+  var stockSell=0, stockCost=0;
+  for(var j=0;j<PRODUCTS.length;j++){ stockSell+=PRODUCTS[j].qty*PRODUCTS[j].sell; stockCost+=PRODUCTS[j].qty*PRODUCTS[j].buy; }
+  var totalSales=0, totalItems=0;
+  for(var k=0;k<sales.length;k++){ totalSales+=sales[k].total; totalItems+=sales[k].qty; }
+  var today=todayStr();
+  var todaySales=[]; for(var t=0;t<sales.length;t++){ if(sales[t].date===today) todaySales.push(sales[t]); }
+  var myToday=[]; if(currentUser){ for(var m=0;m<todaySales.length;m++){ if(todaySales[m].op===currentUser.name) myToday.push(todaySales[m]); } }
+  var weekStart=getWeekStart(today);
+  var weekSales=[]; for(var w=0;w<sales.length;w++){ if(sales[w].date>=weekStart) weekSales.push(sales[w]); }
+  var monthSales=[]; for(var mo=0;mo<sales.length;mo++){ if(sales[mo].date.slice(0,7)===today.slice(0,7)) monthSales.push(sales[mo]); }
+  var tG=profitOf(todaySales), wG=profitOf(weekSales), mG=profitOf(monthSales);
+  var tE=0,wE=0,mE=0;
+  for(var e=0;e<expenses.length;e++){ if(expenses[e].date===today) tE+=expenses[e].amt; if(expenses[e].date>=weekStart) wE+=expenses[e].amt; if(expenses[e].date.slice(0,7)===today.slice(0,7)) mE+=expenses[e].amt; }
+  var todayTotal=0; for(var tt=0;tt<todaySales.length;tt++) todayTotal+=todaySales[tt].total;
+  var myTotal=0, myItems=0; for(var mt=0;mt<myToday.length;mt++){ myTotal+=myToday[mt].total; myItems+=myToday[mt].qty; }
+  document.getElementById("dStockVal").innerText="Ksh "+stockSell.toLocaleString();
+  document.getElementById("dStockCost").innerText="Ksh "+stockCost.toLocaleString();
+  document.getElementById("dSales").innerText="Ksh "+totalSales.toLocaleString();
+  document.getElementById("dItems").innerText=totalItems;
+  document.getElementById("dTodayProfit").innerText="Ksh "+(tG-tE).toLocaleString();
+  document.getElementById("dTodaySales").innerText="Ksh "+todayTotal.toLocaleString();
+  var lows=[]; for(var l=0;l<PRODUCTS.length;l++){ if(PRODUCTS[l].qty<=PRODUCTS[l].low) lows.push(PRODUCTS[l]); }
+  document.getElementById("dLow").innerText=lows.length;
+  document.getElementById("rTodayGross").innerText="Ksh "+tG.toLocaleString();
+  document.getElementById("rTodayNet").innerText="Ksh "+(tG-tE).toLocaleString();
+  document.getElementById("rWeekGross").innerText="Ksh "+wG.toLocaleString();
+  document.getElementById("rWeekNet").innerText="Ksh "+(wG-wE).toLocaleString();
+  document.getElementById("rMonthGross").innerText="Ksh "+mG.toLocaleString();
+  document.getElementById("rMonthNet").innerText="Ksh "+(mG-mE).toLocaleString();
+  document.getElementById("opTodaySales").innerText="Ksh "+myTotal.toLocaleString();
+  document.getElementById("opTodayItems").innerText=myItems;
+  document.getElementById("opCardSales").innerText="Ksh "+myTotal.toLocaleString();
+  document.getElementById("opCardItems").innerText=myItems;
+  document.getElementById("opCardProd").innerText=PRODUCTS.length;
+  document.getElementById("opProfit").innerText="Ksh "+(tG-tE).toLocaleString();
+  document.getElementById("opCost").innerText="Ksh "+stockCost.toLocaleString();
+  var lowTxt=""; for(var li=0;li<lows.length;li++) lowTxt+=lows[li].name+" ("+lows[li].qty+")"+(li<lows.length-1?", ":"");
+  document.getElementById("lowAlert").innerHTML=lows.length?'<div class="alertBox">⚠️ LOW STOCK: '+lowTxt+'</div>':"";
+  function filtered(catId, searchId){
+    var cat=document.getElementById(catId).value;
+    var q=(document.getElementById(searchId).value||"").toLowerCase();
+    var out=[];
+    for(var i=0;i<PRODUCTS.length;i++){
+      if(cat!=="All" && PRODUCTS[i].cat!==cat) continue;
+      if(q && PRODUCTS[i].name.toLowerCase().indexOf(q)===-1) continue;
+      out.push(PRODUCTS[i]);
+    }
+    return out;
+  }
+  var f1=filtered("filterCat","searchProd"); var h1=""; for(var a=0;a<f1.length;a++) h1+=buildRow(f1[a]); document.getElementById("prodTable").innerHTML=h1||"<tr><td colspan='5'>No products</td></tr>";
+  var f2=filtered("filterCatDash","searchProdDash"); var h2=""; for(var b=0;b<f2.length;b++) h2+=buildRow(f2[b]); document.getElementById("prodTableDash").innerHTML=h2||"<tr><td colspan='5'>No products</td></tr>";
+  var f3=filtered("filterCatAdmin","searchProdAdmin"); var h3=""; for(var c=0;c<f3.length;c++) h3+=buildRow(f3[c]); document.getElementById("prodTableAdmin").innerHTML=h3||"<tr><td colspan='5'>No products</td></tr>";
+  var catQ=(document.getElementById("catSearch").value||"").toLowerCase();
+  var catF=document.getElementById("catFilter").value;
+  var ch="";
+  if(!isOperator() || operatorPerms.editCategory){
+    for(var ci=0;ci<PRODUCTS.length;ci++){
+      var cp=PRODUCTS[ci];
+      if(catF!=="All" && cp.cat!==catF) continue;
+      if(catQ && cp.name.toLowerCase().indexOf(catQ)===-1) continue;
+      var catsList=[]; for(var cl=0;cl<PRODUCTS.length;cl++){ if(catsList.indexOf(PRODUCTS[cl].cat)===-1) catsList.push(PRODUCTS[cl].cat); }
+      var selHtml="<select id='catSel_"+cp.id+"' style='padding:8px'>";
+      for(var cs=0;cs<catsList.length;cs++){ selHtml+="<option value='"+catsList[cs]+"' "+(catsList[cs]===cp.cat?"selected":"")+">"+catsList[cs]+"</option>"; }
+      selHtml+="</select>";
+      ch+="<tr><td><b>"+cp.name+"</b></td><td><span class='badge cat'>"+cp.cat+"</span></td><td>"+selHtml+"</td><td><button class='btn purple' style='width:auto;padding:8px 12px' onclick='quickChangeCategory("+cp.id+", document.getElementById(\"catSel_"+cp.id+"\").value)'>💾 Save</button> <button class='btn blue' style='width:auto;padding:8px 12px' onclick='openCatModal("+cp.id+")'>🏷️ Edit / New Category</button></td></tr>";
+    }
+    document.getElementById("catTable").innerHTML=ch||"<tr><td colspan='4'>No products</td></tr>";
+  } else {
+    document.getElementById("catTable").innerHTML="<tr><td colspan='4'>Admin has blocked Edit Category for you. Ask Admin to turn it ON in Admin Panel.</td></tr>";
+  }
+  var sq=(document.getElementById("searchSale").value||"").toLowerCase();
+  var salesToShow=isOperator()?[]:sales;
+  if(isOperator()){ for(var s=0;s<sales.length;s++){ if(sales[s].op===currentUser.name) salesToShow.push(sales[s]); } }
+  var sh="";
+  for(var si=salesToShow.length-1;si>=0;si--){
+    var s=salesToShow[si];
+    if(sq && (s.prod+s.pay+(s.op||"")).toLowerCase().indexOf(sq)===-1) continue;
+    sh+="<tr><td>"+s.date+"</td><td><b>"+s.prod+"</b><br>"+s.qty+" "+s.unit+"</td><td><b>Ksh "+s.total.toLocaleString()+"</b><br>"+s.pay+"</td><td><b>"+(s.op||"-")+"</b><br>"+(s.cust||"")+"</td><td><button class='btn blue' style='width:auto;padding:6px 10px' onclick='resendReceipt("+s.id+")'>🧾 Receipt</button> <button class='btn red' onclick='delItem(\"sales\","+s.id+")'>Delete</button></td></tr>";
+  }
+  document.getElementById("saleTable").innerHTML=sh||"<tr><td colspan='5'>No sales</td></tr>";
+  var eh=""; for(var ei=expenses.length-1;ei>=0;ei--){ var ex=expenses[ei]; eh+="<tr><td>"+ex.date+"</td><td>"+ex.name+"</td><td>Ksh "+ex.amt.toLocaleString()+"</td><td><button class='btn red' onclick='delItem(\"expenses\","+ex.id+")'>Delete</button></td></tr>"; }
+  document.getElementById("expTable").innerHTML=eh||"<tr><td colspan='4'>No expenses</td></tr>";
+  var totExp=0; for(var te=0;te<expenses.length;te++) totExp+=expenses[te].amt;
+  document.getElementById("totalExp").innerText="Ksh "+totExp.toLocaleString();
+  var totDeb=0, totCred=0; for(var d=0;d<debts.length;d++){ if(debts[d].type==="debtor"&&debts[d].status==="Unpaid") totDeb+=debts[d].amt; if(debts[d].type==="creditor"&&debts[d].status==="Unpaid") totCred+=debts[d].amt; }
+  document.getElementById("totalDebtor").innerText="Ksh "+totDeb.toLocaleString();
+  document.getElementById("totalCreditor").innerText="Ksh "+totCred.toLocaleString();
+  var dh=""; for(var di=debts.length-1;di>=0;di--){ var db=debts[di]; dh+="<tr><td>"+db.type+"<br><b>"+db.name+"</b><br>"+(db.note||"")+"</td><td>Ksh "+db.amt.toLocaleString()+"<br>"+db.date+"</td><td>"+db.status+"</td><td><button class='btn green' style='width:auto;padding:6px 10px' onclick='payDebt("+db.id+")'>"+(db.status==="Paid"?"Mark Unpaid":"Mark Paid")+"</button> <button class='btn red' onclick='delItem(\"debts\","+db.id+")'>Delete</button></td></tr>"; }
+  document.getElementById("debtTable").innerHTML=dh||"<tr><td colspan='4'>No debts</td></tr>";
+  var oh=""; for(var oi=0;oi<users.length;oi++){ if(users[oi].role==="operator") oh+="<p style='background:#F5F3FF;padding:10px;border-radius:8px'><b>"+users[oi].name+"</b><br>Contact: ****<br>Password: "+users[oi].pass+" <button class='btn red' onclick='delOperator(\""+users[oi].phone+"\")'>Remove</button></p>"; }
+  document.getElementById("opList").innerHTML=oh||"No operators";
+  document.getElementById("adminPhoneDisplay").innerText="***"+adminPhone.slice(-4);
+  document.getElementById("adminPhone").value=adminPhone;
+  document.getElementById("shopName").value=shopName;
+  if(currentUser) document.getElementById("sellerName").innerText=currentUser.name;
+  var byProd={}; for(var bp=0;bp<sales.length;bp++){ byProd[sales[bp].prod]=(byProd[sales[bp].prod]||0)+sales[bp].qty; }
+  var fastArr=[]; for(var fk in byProd) fastArr.push([fk,byProd[fk]]); fastArr.sort(function(a,b){ return b[1]-a[1]; });
+  var fh=""; for(var fi=0;fi<Math.min(3,fastArr.length);fi++) fh+="<div style='background:#F0FDF4;border:1px solid #16A34A;padding:10px;border-radius:10px;margin:6px 0'>🏆 #"+(fi+1)+" "+fastArr[fi][0]+" - Sold "+fastArr[fi][1]+"</div>";
+  document.getElementById("fastList").innerHTML=fh||"No sales yet";
+  var profitBy={}; for(var pb=0;pb<sales.length;pb++){ var cc=sales[pb].buy*(sales[pb].unit==="grams"?0.001:1); profitBy[sales[pb].prod]=(profitBy[sales[pb].prod]||0)+(sales[pb].total-cc*sales[pb].qty); }
+  var profArr=[]; for(var pk in profitBy) profArr.push([pk,profitBy[pk]]); profArr.sort(function(a,b){ return b[1]-a[1]; });
+  var ph=""; for(var pi=0;pi<Math.min(3,profArr.length);pi++) ph+="<div style='background:#F0FDF4;border:1px solid #16A34A;padding:10px;border-radius:10px;margin:6px 0'>💰 #"+(pi+1)+" "+profArr[pi][0]+" - Profit Ksh "+Math.round(profArr[pi][1]).toLocaleString()+"</div>";
+  document.getElementById("profitList").innerHTML=ph||"No sales yet";
+  var rd=document.getElementById("repDate").value||today;
+  var dSales=[]; for(var ds=0;ds<sales.length;ds++){ if(sales[ds].date===rd) dSales.push(sales[ds]); }
+  var dExp=[]; for(var de=0;de<expenses.length;de++){ if(expenses[de].date===rd) dExp.push(expenses[de]); }
+  var dGross=profitOf(dSales); var dExpT=0; for(var det=0;det<dExp.length;det++) dExpT+=dExp[det].amt;
+  var dSalesTotal=0; for(var dst=0;dst<dSales.length;dst++) dSalesTotal+=dSales[dst].total;
+  document.getElementById("reportBox").innerHTML="<h3>Report "+rd+"</h3><p>Sales: <b>Ksh "+dSalesTotal.toLocaleString()+"</b></p><p>Gross: Ksh "+dGross.toLocaleString()+" | Expenses: Ksh "+dExpT.toLocaleString()+" | Net: <b style='color:#16A34A'>Ksh "+(dGross-dExpT).toLocaleString()+"</b></p>";
+}
+render();
+</script>
+</body>
+</html>
